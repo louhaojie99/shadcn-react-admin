@@ -1,0 +1,22 @@
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply min-h-screen bg-muted font-sans text-foreground antialiased;
+  }
+
+  label {
+    @apply mb-2 block text-sm font-medium;
+  }
+
+  button:enabled,
+  select {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-ring;
+  }
+}
