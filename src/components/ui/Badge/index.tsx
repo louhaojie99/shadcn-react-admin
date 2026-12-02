@@ -1,9 +1,9 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/utils/lib/cn"
 import { Slot } from "radix-ui"
 
-const badgeVariants = cva(
+export const badgeVariants = cva(
   "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
@@ -24,10 +24,16 @@ const badgeVariants = cva(
   },
 )
 
-export type BadgeProps = ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }
+export type BadgeProps = ComponentProps<"span"> & {
+  /** 徽章外观。 */
+  variant?: VariantProps<typeof badgeVariants>["variant"]
+  /** 使用子元素作为徽章根节点。 */
+  asChild?: boolean
+}
 
-function Badge({ className, variant = "default", asChild = false, ...props }: BadgeProps) {
+export const Badge: FC<BadgeProps> = (props) => {
+  const { className, variant = "default", asChild = false, ...restProps } = props
+
   const Comp = asChild ? Slot.Root : "span"
 
   return (
@@ -35,9 +41,7 @@ function Badge({ className, variant = "default", asChild = false, ...props }: Ba
       data-slot="badge"
       data-variant={variant}
       className={cn(badgeVariants({ variant }), className)}
-      {...props}
+      {...restProps}
     />
   )
 }
-
-export { Badge, badgeVariants }

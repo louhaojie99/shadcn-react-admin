@@ -1,8 +1,8 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
 
 export type PopoverProps = ComponentProps<typeof PopoverPrimitive.Root>
 
-export function Popover({ ...props }: PopoverProps) {
+export const Popover: FC<PopoverProps> = (props) => {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }

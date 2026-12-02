@@ -1,13 +1,16 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { useState } from "react"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 
 import { cn } from "@/utils/lib/cn"
 
 export type InputProps = ComponentProps<"input">
+
 export type InputPasswordProps = Omit<InputProps, "type">
 
-function InputRoot({ className, type, ...props }: InputProps) {
+export const InputRoot: FC<InputProps> = (props) => {
+  const { className, type, ...restProps } = props
+
   return (
     <input
       type={type}
@@ -18,19 +21,21 @@ function InputRoot({ className, type, ...props }: InputProps) {
         "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
         className,
       )}
-      {...props}
+      {...restProps}
     />
   )
 }
 
-function InputPassword({ className, disabled, ...props }: InputPasswordProps) {
+export const InputPassword: FC<InputPasswordProps> = (props) => {
+  const { className, disabled, ...restProps } = props
+
   const [visible, setVisible] = useState(false)
   const Icon = visible ? EyeOffIcon : EyeIcon
 
   return (
     <div data-slot="input-password" className="relative">
       <InputRoot
-        {...props}
+        {...restProps}
         type={visible ? "text" : "password"}
         className={cn("pr-11", className)}
         disabled={disabled}
@@ -49,6 +54,4 @@ function InputPassword({ className, disabled, ...props }: InputPasswordProps) {
   )
 }
 
-const Input = Object.assign(InputRoot, { Password: InputPassword })
-
-export { Input }
+export const Input = Object.assign(InputRoot, { Password: InputPassword })

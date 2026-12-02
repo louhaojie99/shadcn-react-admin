@@ -1,15 +1,20 @@
-import type { ReactNode } from "react"
+import type { FC, ReactNode } from "react"
 
 import bg from "@/assets/login-bg.webp"
 import reactLogo from "@/assets/react.svg"
 
-interface AuthCardProps {
+export type AuthCardProps = {
+  /** 登录卡片标题。 */
   title: string
+  /** 标题下方的说明。 */
   description?: ReactNode
+  /** 卡片主体内容。 */
   children: ReactNode
 }
 
-export function AuthCard({ title, description, children }: AuthCardProps) {
+export const AuthCard: FC<AuthCardProps> = (props) => {
+  const { title, description, children } = props
+
   return (
     <main className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-muted px-5 py-8 text-foreground sm:px-8">
       <img

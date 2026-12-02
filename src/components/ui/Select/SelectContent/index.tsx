@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { SelectScrollUpButton } from "@/components/ui/Select/SelectScrollUpButton"
@@ -6,13 +6,9 @@ import { SelectScrollDownButton } from "@/components/ui/Select/SelectScrollDownB
 
 export type SelectContentProps = ComponentProps<typeof SelectPrimitive.Content>
 
-export function SelectContent({
-  className,
-  children,
-  position = "item-aligned",
-  align = "center",
-  ...props
-}: SelectContentProps) {
+export const SelectContent: FC<SelectContentProps> = (props) => {
+  const { className, children, position = "item-aligned", align = "center", ...restProps } = props
+
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -25,7 +21,7 @@ export function SelectContent({
         )}
         position={position}
         align={align}
-        {...props}
+        {...restProps}
       >
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport

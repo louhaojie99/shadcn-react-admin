@@ -1,9 +1,11 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
 export type TableRowProps = ComponentProps<"tr">
 
-export function TableRow({ className, ...props }: TableRowProps) {
+export const TableRow: FC<TableRowProps> = (props) => {
+  const { className, ...restProps } = props
+
   return (
     <tr
       data-slot="table-row"
@@ -11,7 +13,7 @@ export function TableRow({ className, ...props }: TableRowProps) {
         "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
         className,
       )}
-      {...props}
+      {...restProps}
     />
   )
 }

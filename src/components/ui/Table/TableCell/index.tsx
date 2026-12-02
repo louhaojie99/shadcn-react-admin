@@ -1,9 +1,11 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
 export type TableCellProps = ComponentProps<"td">
 
-export function TableCell({ className, ...props }: TableCellProps) {
+export const TableCell: FC<TableCellProps> = (props) => {
+  const { className, ...restProps } = props
+
   return (
     <td
       data-slot="table-cell"
@@ -11,7 +13,7 @@ export function TableCell({ className, ...props }: TableCellProps) {
         "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className,
       )}
-      {...props}
+      {...restProps}
     />
   )
 }

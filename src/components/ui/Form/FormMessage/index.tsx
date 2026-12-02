@@ -1,12 +1,14 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { useFormField } from "@/components/ui/Form/shared"
 import { cn } from "@/utils/lib/cn"
 
 export type FormMessageProps = ComponentProps<"p">
 
-export function FormMessage({ className, ...props }: FormMessageProps) {
+export const FormMessage: FC<FormMessageProps> = (props) => {
+  const { className, children, ...restProps } = props
+
   const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+  const body = error ? String(error?.message ?? "") : children
 
   if (!body) {
     return null
@@ -17,7 +19,7 @@ export function FormMessage({ className, ...props }: FormMessageProps) {
       data-slot="form-message"
       id={formMessageId}
       className={cn("text-sm text-destructive", className)}
-      {...props}
+      {...restProps}
     >
       {body}
     </p>

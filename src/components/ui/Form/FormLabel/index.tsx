@@ -1,11 +1,13 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { Label as LabelPrimitive } from "radix-ui"
 import { useFormField } from "@/components/ui/Form/shared"
 import { cn } from "@/utils/lib/cn"
 
 export type FormLabelProps = ComponentProps<typeof LabelPrimitive.Root>
 
-export function FormLabel({ className, ...props }: FormLabelProps) {
+export const FormLabel: FC<FormLabelProps> = (props) => {
+  const { className, ...restProps } = props
+
   const { error, formItemId } = useFormField()
 
   return (
@@ -17,7 +19,7 @@ export function FormLabel({ className, ...props }: FormLabelProps) {
         className,
       )}
       htmlFor={formItemId}
-      {...props}
+      {...restProps}
     />
   )
 }

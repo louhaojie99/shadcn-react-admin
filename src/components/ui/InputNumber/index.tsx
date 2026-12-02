@@ -1,11 +1,17 @@
+import type { FC } from "react"
 import { Input, type InputProps } from "../Input"
+
 export type InputNumberProps = Omit<InputProps, "type"> & {
+  /** 数值变化时调用，空值或无效输入时传入 null。 */
   onValueChange?: (value: number | null) => void
 }
-export function InputNumber({ onChange, onValueChange, ...props }: InputNumberProps) {
+
+export const InputNumber: FC<InputNumberProps> = (props) => {
+  const { onChange, onValueChange, ...restProps } = props
+
   return (
     <Input
-      {...props}
+      {...restProps}
       type="number"
       onChange={(event) => {
         const value = event.currentTarget.valueAsNumber

@@ -1,25 +1,32 @@
 import { Tabs as Primitive } from "radix-ui"
-import type { ComponentProps, ReactNode } from "react"
+import type { FC, ComponentProps, ReactNode } from "react"
 import { cn } from "@/utils/lib/cn"
 
 export type TabsProps = Omit<ComponentProps<typeof Primitive.Root>, "children"> & {
-  items: ReadonlyArray<{ value: string; label: ReactNode; content: ReactNode; disabled?: boolean }>
+  /** 标签页列表。 */
+  items: ReadonlyArray<{
+    /** 标签页的唯一值。 */
+    value: string
+    /** 标签显示内容。 */
+    label: ReactNode
+    /** 标签页对应的面板内容。 */
+    content: ReactNode
+    /** 是否禁用该标签页。 */
+    disabled?: boolean
+  }>
+  /** 标签组的无障碍名称。 */
   label: string
 }
-export function Tabs({
-  items,
-  label,
-  defaultValue,
-  className,
-  orientation = "horizontal",
-  ...props
-}: TabsProps) {
+
+export const Tabs: FC<TabsProps> = (props) => {
+  const { items, label, defaultValue, className, orientation = "horizontal", ...restProps } = props
+
   return (
     <Primitive.Root
       orientation={orientation}
       defaultValue={defaultValue ?? items.find((item) => !item.disabled)?.value}
       className={cn("flex gap-3", orientation === "horizontal" && "flex-col", className)}
-      {...props}
+      {...restProps}
     >
       <Primitive.List
         aria-label={label}

@@ -1,3 +1,3 @@
-export function Workspace() {
+export const Workspace = () => {
   return null
 }

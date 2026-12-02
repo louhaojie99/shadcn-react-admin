@@ -4,7 +4,7 @@ import { cn } from "@/utils/lib/cn"
 import { Aside } from "./Aside"
 import { Header } from "./Header"
 
-export function Layout() {
+export const Layout = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 
   return (

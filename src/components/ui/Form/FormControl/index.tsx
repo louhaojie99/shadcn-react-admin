@@ -1,10 +1,10 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { Slot } from "radix-ui"
 import { useFormField } from "@/components/ui/Form/shared"
 
 export type FormControlProps = ComponentProps<typeof Slot.Root>
 
-export function FormControl({ ...props }: FormControlProps) {
+export const FormControl: FC<FormControlProps> = (props) => {
   const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
 
   return (

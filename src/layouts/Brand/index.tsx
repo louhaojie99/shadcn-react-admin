@@ -1,10 +1,14 @@
+import type { FC } from "react"
 import reactLogo from "@/assets/react.svg"
 
-interface BrandProps {
+export type BrandProps = {
+  /** 是否仅显示品牌图标。 */
   compact?: boolean
 }
 
-export function Brand({ compact = false }: BrandProps) {
+export const Brand: FC<BrandProps> = (props) => {
+  const { compact = false } = props
+
   return (
     <div className="flex min-w-0 items-center gap-3">
       <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sky-50">

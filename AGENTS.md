@@ -9,6 +9,51 @@
 - React API 统一使用具名按需导入，禁止使用 `import * as React from "react"` 或默认导入后通过 `React.xxx` 调用。
 - 仅作为类型使用的 React API 必须通过 `import type` 导入。
 
+## 组件
+
+- 页面、布局和业务组件优先复用 `@/components/ui` 中已有的组件。
+- 所有自定义 React 组件均使用 `const` 箭头函数定义并具名导出，禁止默认导出。
+- 组件的 Props 类型使用 `export type XxxProps` 单独定义。为其中声明的每个属性添加简洁的中文 JSDoc，包括嵌套对象和数组项的属性。透传的原生元素和第三方组件属性沿用其类型定义。
+- 普通有参组件使用 `export const Xxx: FC<XxxProps> = (props) => { ... }`，通过 `import type` 导入 `FC`。泛型组件使用泛型箭头函数，在参数上标注 Props 类型，以保留调用方的类型推断。无 Props 的组件使用空参数列表。
+- 组件只接收完整的 `props` 对象，禁止在参数列表中解构。在函数体开头解构组件使用的属性，可按需设置别名和默认值；后续直接使用解构得到的变量。
+- 需要透传剩余属性时，统一命名为 `restProps`，并将其展开到对应元素或子组件。仅整体透传时直接使用 `{...props}`，避免为了重命名而复制对象。
+- 导入区、Props 类型声明、组件定义及其他独立代码块之间保留一个空行。
+
+以 `src/components/AsyncButton/index.tsx` 为例：
+
+```tsx
+import type { FC, MouseEvent } from "react"
+import { useState } from "react"
+import { Button, type ButtonProps } from "@/components/ui/Button"
+
+export type AsyncButtonProps = Omit<ButtonProps, "onClick"> & {
+  /** 点击时调用，返回 Promise 时自动显示加载状态。 */
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void | PromiseLike<unknown>
+}
+
+export const AsyncButton: FC<AsyncButtonProps> = (props) => {
+  const { onClick: onButtonClick, loading = false, ...restProps } = props
+
+  const [pending, setPending] = useState(false)
+
+  const handleClick = async (event: MouseEvent<HTMLButtonElement>) => {
+    const result = onButtonClick?.(event)
+
+    if (!result || typeof result.then !== "function") return
+
+    setPending(true)
+
+    try {
+      await result
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return <Button {...restProps} loading={loading || pending} onClick={handleClick} />
+}
+```
+
 ## 工具函数（`src/utils`）
 
 - 统一使用 `const` 箭头函数并具名导出，禁止使用 `function` 声明工具函数。

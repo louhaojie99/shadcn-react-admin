@@ -9,12 +9,14 @@ export type FormFieldProps<
 export const FormField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->({
-  ...props
-}: FormFieldProps<TFieldValues, TName>) => {
+>(
+  props: FormFieldProps<TFieldValues, TName>,
+) => {
+  const { name, ...restProps } = props
+
   return (
-    <FormFieldContext.Provider value={{ name: props.name }}>
-      <Controller {...props} />
+    <FormFieldContext.Provider value={{ name }}>
+      <Controller name={name} {...restProps} />
     </FormFieldContext.Provider>
   )
 }

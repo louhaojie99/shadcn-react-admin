@@ -3,7 +3,7 @@ import { ChevronDown, LogOut, Menu } from "lucide-react"
 import { Button, Drawer, Popover, PopoverContent, PopoverTrigger } from "@/components/ui"
 import { Brand } from "../Brand"
 
-function AccountMenu() {
+export const AccountMenu = () => {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -29,20 +29,21 @@ function AccountMenu() {
           <p className="text-xs text-muted-foreground">admin</p>
         </div>
         <Form method="post" className="pt-1">
-          <button
+          <Button
             type="submit"
-            className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-sm transition-colors hover:bg-accent focus-visible:bg-accent"
+            variant="ghost"
+            className="min-h-10 w-full justify-start px-2 font-normal focus-visible:bg-accent has-[>svg]:px-2"
           >
             <LogOut className="size-4" />
             退出登录
-          </button>
+          </Button>
         </Form>
       </PopoverContent>
     </Popover>
   )
 }
 
-export function Header() {
+export const Header = () => {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center border-b bg-[#f8f9fb] px-4 sm:px-6">
       <div className="mr-3 lg:hidden">

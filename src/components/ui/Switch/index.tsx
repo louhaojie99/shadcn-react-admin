@@ -1,14 +1,17 @@
 "use client"
 
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
 export type SwitchProps = ComponentProps<typeof SwitchPrimitive.Root> & {
+  /** 开关尺寸。 */
   size?: "sm" | "default"
 }
 
-function Switch({ className, size = "default", ...props }: SwitchProps) {
+export const Switch: FC<SwitchProps> = (props) => {
+  const { className, size = "default", ...restProps } = props
+
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
@@ -17,7 +20,7 @@ function Switch({ className, size = "default", ...props }: SwitchProps) {
         "peer group/switch inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-[1.15rem] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80",
         className,
       )}
-      {...props}
+      {...restProps}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
@@ -28,5 +31,3 @@ function Switch({ className, size = "default", ...props }: SwitchProps) {
     </SwitchPrimitive.Root>
   )
 }
-
-export { Switch }

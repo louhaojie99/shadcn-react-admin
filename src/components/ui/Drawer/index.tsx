@@ -1,25 +1,26 @@
 import { Dialog } from "radix-ui"
-import type { ComponentProps, ReactElement, ReactNode } from "react"
+import type { FC, ComponentProps, ReactElement, ReactNode } from "react"
 import { X } from "lucide-react"
 import { cn } from "@/utils/lib/cn"
+
 export type DrawerProps = ComponentProps<typeof Dialog.Root> & {
+  /** 抽屉标题。 */
   title: ReactNode
+  /** 抽屉说明。 */
   description?: ReactNode
+  /** 打开抽屉的触发元素。 */
   trigger?: ReactElement
+  /** 抽屉出现的位置。 */
   side?: "left" | "right"
+  /** 抽屉内容区域的样式类名。 */
   className?: string
 }
-export function Drawer({
-  title,
-  description,
-  trigger,
-  side = "right",
-  className,
-  children,
-  ...props
-}: DrawerProps) {
+
+export const Drawer: FC<DrawerProps> = (props) => {
+  const { title, description, trigger, side = "right", className, children, ...restProps } = props
+
   return (
-    <Dialog.Root {...props}>
+    <Dialog.Root {...restProps}>
       {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />

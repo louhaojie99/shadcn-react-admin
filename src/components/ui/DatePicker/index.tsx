@@ -1,5 +1,8 @@
+import type { FC } from "react"
 import { Input, type InputProps } from "../Input"
+
 export type DatePickerProps = Omit<InputProps, "type">
-export function DatePicker(props: DatePickerProps) {
+
+export const DatePicker: FC<DatePickerProps> = (props) => {
   return <Input {...props} type="date" />
 }

@@ -1,10 +1,12 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { useFormField } from "@/components/ui/Form/shared"
 import { cn } from "@/utils/lib/cn"
 
 export type FormDescriptionProps = ComponentProps<"p">
 
-export function FormDescription({ className, ...props }: FormDescriptionProps) {
+export const FormDescription: FC<FormDescriptionProps> = (props) => {
+  const { className, ...restProps } = props
+
   const { formDescriptionId } = useFormField()
 
   return (
@@ -12,7 +14,7 @@ export function FormDescription({ className, ...props }: FormDescriptionProps) {
       data-slot="form-description"
       id={formDescriptionId}
       className={cn("text-sm text-muted-foreground", className)}
-      {...props}
+      {...restProps}
     />
   )
 }

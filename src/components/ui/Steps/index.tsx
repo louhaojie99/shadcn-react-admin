@@ -1,15 +1,28 @@
-import type { ComponentProps, ReactNode } from "react"
+import type { FC, ComponentProps, ReactNode } from "react"
 import { Check } from "lucide-react"
 import { cn } from "@/utils/lib/cn"
 
 export type StepsProps = ComponentProps<"ol"> & {
+  /** 当前步骤的索引，从 0 开始。 */
   current: number
-  items: ReadonlyArray<{ key: string; title: ReactNode; description?: ReactNode }>
+  /** 按顺序展示的步骤。 */
+  items: ReadonlyArray<{
+    /** 步骤的唯一标识。 */
+    key: string
+    /** 步骤标题。 */
+    title: ReactNode
+    /** 步骤说明。 */
+    description?: ReactNode
+  }>
+  /** 点击步骤时接收其索引。 */
   onStepChange?: (index: number) => void
 }
-export function Steps({ items, current, onStepChange, className, ...props }: StepsProps) {
+
+export const Steps: FC<StepsProps> = (props) => {
+  const { items, current, onStepChange, className, ...restProps } = props
+
   return (
-    <ol className={cn("flex flex-wrap gap-4", className)} {...props}>
+    <ol className={cn("flex flex-wrap gap-4", className)} {...restProps}>
       {items.map(({ key, title, description }, index) => {
         const content = (
           <>
@@ -25,6 +38,7 @@ export function Steps({ items, current, onStepChange, className, ...props }: Ste
             <span>{title}</span>
           </>
         )
+
         return (
           <li key={key} aria-current={index === current ? "step" : undefined}>
             {onStepChange ? (

@@ -1,14 +1,32 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { Modal } from "../Modal"
 import { ModalContent } from "../Modal/ModalContent"
 import { ModalTrigger } from "../Modal/ModalTrigger"
 import { ModalTitle } from "../Modal/ModalTitle"
 import { cn } from "@/utils/lib/cn"
 
-export type ImageProps = Omit<ComponentProps<"img">, "alt"> & { alt: string; preview?: boolean }
-export function Image({ preview = false, alt, className, ...props }: ImageProps) {
-  const image = <img {...props} alt={alt} className={cn("max-w-full", className)} />
+export type ImageProps = Omit<ComponentProps<"img">, "alt"> & {
+  /** 图片的替代文本。 */
+  alt: string
+  /** 是否允许点击预览图片。 */
+  preview?: boolean
+}
+
+export const Image: FC<ImageProps> = (props) => {
+  const { preview = false, alt, src, srcSet, className, ...restProps } = props
+
+  const image = (
+    <img
+      {...restProps}
+      src={src}
+      srcSet={srcSet}
+      alt={alt}
+      className={cn("max-w-full", className)}
+    />
+  )
+
   if (!preview) return image
+
   return (
     <Modal>
       <ModalTrigger asChild>
@@ -23,8 +41,8 @@ export function Image({ preview = false, alt, className, ...props }: ImageProps)
       <ModalContent aria-describedby={undefined} className="sm:max-w-4xl">
         <ModalTitle className="sr-only">{alt || "图片预览"}</ModalTitle>
         <img
-          src={props.src}
-          srcSet={props.srcSet}
+          src={src}
+          srcSet={srcSet}
           alt={alt}
           className="mx-auto max-h-[80dvh] max-w-full object-contain"
         />

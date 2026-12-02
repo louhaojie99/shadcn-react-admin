@@ -1,10 +1,22 @@
 import { RadioGroup } from "radix-ui"
-import type { ComponentProps, ReactNode } from "react"
+import type { FC, ComponentProps, ReactNode } from "react"
 import { cn } from "@/utils/lib/cn"
+
 export type SegmentedProps = Omit<ComponentProps<typeof RadioGroup.Root>, "children"> & {
-  options: ReadonlyArray<{ value: string; label: ReactNode; disabled?: boolean }>
+  /** 分段选项列表。 */
+  options: ReadonlyArray<{
+    /** 选项的唯一值。 */
+    value: string
+    /** 选项显示内容。 */
+    label: ReactNode
+    /** 是否禁用该选项。 */
+    disabled?: boolean
+  }>
 }
-export function Segmented({ options, defaultValue, className, ...props }: SegmentedProps) {
+
+export const Segmented: FC<SegmentedProps> = (props) => {
+  const { options, defaultValue, className, ...restProps } = props
+
   return (
     <RadioGroup.Root
       orientation="horizontal"
@@ -13,7 +25,7 @@ export function Segmented({ options, defaultValue, className, ...props }: Segmen
         "inline-flex rounded-lg bg-muted p-1 data-[orientation=vertical]:flex-col",
         className,
       )}
-      {...props}
+      {...restProps}
     >
       {options.map((option) => (
         <RadioGroup.Item

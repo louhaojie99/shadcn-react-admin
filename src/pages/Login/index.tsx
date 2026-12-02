@@ -5,9 +5,10 @@ import { demoAccount } from "@/services/auth"
 
 import { AuthCard } from "./components/AuthCard"
 
-export function Login() {
+export const Login = () => {
   const error = useActionData<string>()
   const busy = useNavigation().state !== "idle"
+
   return (
     <AuthCard title="账号登录">
       <Form method="post" className="grid gap-4.5">

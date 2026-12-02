@@ -1,14 +1,19 @@
+import type { FC } from "react"
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Button } from "@/components/ui"
 import { cn } from "@/utils/lib/cn"
 import { Brand } from "../Brand"
 
-interface AsideProps {
+export type AsideProps = {
+  /** 是否收起侧边栏。 */
   collapsed: boolean
+  /** 切换时接收新的收起状态。 */
   onCollapsedChange: (collapsed: boolean) => void
 }
 
-export function Aside({ collapsed, onCollapsedChange }: AsideProps) {
+export const Aside: FC<AsideProps> = (props) => {
+  const { collapsed, onCollapsedChange } = props
+
   return (
     <aside
       className={cn(

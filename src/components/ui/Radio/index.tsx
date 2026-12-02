@@ -1,11 +1,13 @@
-import type { ComponentProps } from "react"
+import type { FC, ComponentProps } from "react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { CircleIcon } from "lucide-react"
 
 export type RadioProps = ComponentProps<typeof RadioGroupPrimitive.Item>
 
-export function Radio({ className, ...props }: RadioProps) {
+export const Radio: FC<RadioProps> = (props) => {
+  const { className, ...restProps } = props
+
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
@@ -13,7 +15,7 @@ export function Radio({ className, ...props }: RadioProps) {
         "aspect-square size-4 shrink-0 rounded-full border border-input text-primary shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:ring-destructive/40",
         className,
       )}
-      {...props}
+      {...restProps}
     >
       <RadioGroupPrimitive.Indicator
         data-slot="radio-group-indicator"
