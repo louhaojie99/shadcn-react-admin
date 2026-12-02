@@ -1,5 +1,7 @@
 # shadcn React Admin
 
+<img src="https://gw.alipayobjects.com/zos/antfincdn/R8sN%24GNdh6/language.svg" width="18"> [English](./README.en.md) | 简体中文
+
 基于 React、TypeScript、Vite、Tailwind CSS 和 shadcn/ui 的后台管理模板。
 
 ## 项目特性
@@ -9,6 +11,8 @@
 - Oxlint、Oxfmt、lint-staged、Husky、Commitlint
 
 ## 快速开始
+
+可以点击仓库页面右上角的 **Use this template** 创建项目，也可以克隆仓库后运行。
 
 ### 环境要求
 
