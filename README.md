@@ -15,12 +15,10 @@
 - Node.js 24+
 - pnpm 12+
 
-### 使用模板
-
-点击仓库页面的 **Use this template**，或克隆仓库：
+### 克隆仓库
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/louhaojie99/shadcn-react-admin.git
 cd shadcn-react-admin
 pnpm install
 pnpm dev
@@ -50,16 +48,19 @@ pnpm format:check # 检查文件格式
 ├── .husky/               # Git Hooks
 ├── src/
 │   ├── assets/           # 静态资源
-│   ├── components/
-│   │   ├── auth/         # 登录相关组件
-│   │   └── ui/           # 通用 UI 组件
+│   ├── components/ui/    # 通用 UI 组件
+│   ├── constants/        # 全局常量
 │   ├── hocs/             # 高阶组件
+│   ├── hooks/            # 通用 React Hooks
 │   ├── layouts/          # 后台布局
-│   ├── pages/            # 页面与路由数据处理
+│   ├── pages/            # 页面与页面路由配置
 │   ├── router/           # 路由配置
 │   ├── services/         # 接口类型与服务封装
 │   ├── styles/           # Tailwind 入口与主题变量
-│   └── utils/lib/        # 通用工具函数
+│   ├── types/            # 全局类型定义
+│   └── utils/
+│       ├── lib/          # 通用工具函数
+│       └── request/      # Fetch API 请求封装
 ├── AGENTS.md             # 项目编码规范
 ├── DESIGN.md             # 界面与设计规范
 ├── components.json       # shadcn/ui 配置
