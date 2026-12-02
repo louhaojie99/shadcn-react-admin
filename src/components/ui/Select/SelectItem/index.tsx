@@ -1,9 +1,9 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { CheckIcon } from "lucide-react"
 
-export type SelectItemProps = React.ComponentProps<typeof SelectPrimitive.Item>
+export type SelectItemProps = ComponentProps<typeof SelectPrimitive.Item>
 
 export function SelectItem({ className, children, ...props }: SelectItemProps) {
   return (

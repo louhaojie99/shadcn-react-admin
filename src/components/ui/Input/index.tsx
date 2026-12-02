@@ -1,9 +1,13 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
+import { useState } from "react"
+import { EyeIcon, EyeOffIcon } from "lucide-react"
+
 import { cn } from "@/utils/lib/cn"
 
-export type InputProps = React.ComponentProps<"input">
+export type InputProps = ComponentProps<"input">
+export type InputPasswordProps = Omit<InputProps, "type">
 
-function Input({ className, type, ...props }: InputProps) {
+function InputRoot({ className, type, ...props }: InputProps) {
   return (
     <input
       type={type}
@@ -18,5 +22,33 @@ function Input({ className, type, ...props }: InputProps) {
     />
   )
 }
+
+function InputPassword({ className, disabled, ...props }: InputPasswordProps) {
+  const [visible, setVisible] = useState(false)
+  const Icon = visible ? EyeOffIcon : EyeIcon
+
+  return (
+    <div data-slot="input-password" className="relative">
+      <InputRoot
+        {...props}
+        type={visible ? "text" : "password"}
+        className={cn("pr-11", className)}
+        disabled={disabled}
+      />
+      <button
+        type="button"
+        className="absolute inset-y-0 right-0 inline-flex w-11 cursor-pointer items-center justify-center rounded-r-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+        aria-label={visible ? "隐藏密码" : "显示密码"}
+        aria-pressed={visible}
+        disabled={disabled}
+        onClick={() => setVisible((current) => !current)}
+      >
+        <Icon className="size-4" aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
+const Input = Object.assign(InputRoot, { Password: InputPassword })
 
 export { Input }

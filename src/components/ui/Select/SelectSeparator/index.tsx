@@ -1,8 +1,8 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 
-export type SelectSeparatorProps = React.ComponentProps<typeof SelectPrimitive.Separator>
+export type SelectSeparatorProps = ComponentProps<typeof SelectPrimitive.Separator>
 
 export function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
   return (

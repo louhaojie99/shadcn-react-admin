@@ -1,9 +1,9 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { Button } from "@/components/ui/Button"
 
-export type ModalFooterProps = React.ComponentProps<"div"> & {
+export type ModalFooterProps = ComponentProps<"div"> & {
   showCloseButton?: boolean
 }
 

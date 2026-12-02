@@ -1,11 +1,12 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
+import { useId } from "react"
 import { FormItemContext } from "@/components/ui/Form/shared"
 import { cn } from "@/utils/lib/cn"
 
-export type FormItemProps = React.ComponentProps<"div">
+export type FormItemProps = ComponentProps<"div">
 
 export function FormItem({ className, ...props }: FormItemProps) {
-  const id = React.useId()
+  const id = useId()
 
   return (
     <FormItemContext.Provider value={{ id }}>

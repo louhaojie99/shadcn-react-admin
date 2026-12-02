@@ -1,4 +1,4 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/utils/lib/cn"
 import { Slot } from "radix-ui"
@@ -24,7 +24,7 @@ const badgeVariants = cva(
   },
 )
 
-export type BadgeProps = React.ComponentProps<"span"> &
+export type BadgeProps = ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & { asChild?: boolean }
 
 function Badge({ className, variant = "default", asChild = false, ...props }: BadgeProps) {

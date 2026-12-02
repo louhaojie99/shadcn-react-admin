@@ -1,7 +1,7 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
-export type PopoverHeaderProps = React.ComponentProps<"div">
+export type PopoverHeaderProps = ComponentProps<"div">
 
 export function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
   return (

@@ -1,8 +1,8 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 
-export type SelectLabelProps = React.ComponentProps<typeof SelectPrimitive.Label>
+export type SelectLabelProps = ComponentProps<typeof SelectPrimitive.Label>
 
 export function SelectLabel({ className, ...props }: SelectLabelProps) {
   return (

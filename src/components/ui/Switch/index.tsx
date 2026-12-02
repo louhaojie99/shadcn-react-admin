@@ -1,10 +1,10 @@
 "use client"
 
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
-export type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
+export type SwitchProps = ComponentProps<typeof SwitchPrimitive.Root> & {
   size?: "sm" | "default"
 }
 

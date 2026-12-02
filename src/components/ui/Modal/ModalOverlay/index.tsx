@@ -1,8 +1,8 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 
-export type ModalOverlayProps = React.ComponentProps<typeof DialogPrimitive.Overlay>
+export type ModalOverlayProps = ComponentProps<typeof DialogPrimitive.Overlay>
 
 export function ModalOverlay({ className, ...props }: ModalOverlayProps) {
   return (

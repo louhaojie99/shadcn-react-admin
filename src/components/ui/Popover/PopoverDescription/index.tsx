@@ -1,7 +1,7 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
-export type PopoverDescriptionProps = React.ComponentProps<"p">
+export type PopoverDescriptionProps = ComponentProps<"p">
 
 export function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (

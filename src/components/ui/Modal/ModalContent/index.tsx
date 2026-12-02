@@ -1,11 +1,11 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { ModalPortal } from "@/components/ui/Modal/ModalPortal"
 import { ModalOverlay } from "@/components/ui/Modal/ModalOverlay"
 import { cn } from "@/utils/lib/cn"
 import { XIcon } from "lucide-react"
 
-export type ModalContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & {
+export type ModalContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
 }
 

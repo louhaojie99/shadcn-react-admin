@@ -1,7 +1,7 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
-export type TableFooterProps = React.ComponentProps<"tfoot">
+export type TableFooterProps = ComponentProps<"tfoot">
 
 export function TableFooter({ className, ...props }: TableFooterProps) {
   return (

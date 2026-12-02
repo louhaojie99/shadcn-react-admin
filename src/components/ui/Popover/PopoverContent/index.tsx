@@ -1,8 +1,8 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 
-export type PopoverContentProps = React.ComponentProps<typeof PopoverPrimitive.Content>
+export type PopoverContentProps = ComponentProps<typeof PopoverPrimitive.Content>
 
 export function PopoverContent({
   className,

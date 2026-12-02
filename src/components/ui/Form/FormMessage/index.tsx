@@ -1,8 +1,8 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { useFormField } from "@/components/ui/Form/shared"
 import { cn } from "@/utils/lib/cn"
 
-export type FormMessageProps = React.ComponentProps<"p">
+export type FormMessageProps = ComponentProps<"p">
 
 export function FormMessage({ className, ...props }: FormMessageProps) {
   const { error, formMessageId } = useFormField()

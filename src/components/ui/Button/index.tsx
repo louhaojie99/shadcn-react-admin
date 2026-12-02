@@ -1,4 +1,4 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/utils/lib/cn"
 import { Slot } from "radix-ui"
@@ -35,7 +35,7 @@ const buttonVariants = cva(
   },
 )
 
-export type ButtonProps = React.ComponentProps<"button"> &
+export type ButtonProps = ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
   }

@@ -1,8 +1,8 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 
-export type ModalDescriptionProps = React.ComponentProps<typeof DialogPrimitive.Description>
+export type ModalDescriptionProps = ComponentProps<typeof DialogPrimitive.Description>
 
 export function ModalDescription({ className, ...props }: ModalDescriptionProps) {
   return (

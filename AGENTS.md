@@ -4,6 +4,11 @@
 
 - 统一使用 Tailwind CSS 工具类编写样式，禁止手写 CSS 样式规则。
 
+## React
+
+- React API 统一使用具名按需导入，禁止使用 `import * as React from "react"` 或默认导入后通过 `React.xxx` 调用。
+- 仅作为类型使用的 React API 必须通过 `import type` 导入。
+
 ## 工具函数（`src/utils`）
 
 - 统一使用 `const` 箭头函数并具名导出，禁止使用 `function` 声明工具函数。

@@ -1,7 +1,7 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
-export type TableCaptionProps = React.ComponentProps<"caption">
+export type TableCaptionProps = ComponentProps<"caption">
 
 export function TableCaption({ className, ...props }: TableCaptionProps) {
   return (

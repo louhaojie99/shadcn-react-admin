@@ -1,9 +1,9 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { ChevronUpIcon } from "lucide-react"
 
-export type SelectScrollUpButtonProps = React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>
+export type SelectScrollUpButtonProps = ComponentProps<typeof SelectPrimitive.ScrollUpButton>
 
 export function SelectScrollUpButton({ className, ...props }: SelectScrollUpButtonProps) {
   return (

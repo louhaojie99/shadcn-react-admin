@@ -1,7 +1,7 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
-export type TableCellProps = React.ComponentProps<"td">
+export type TableCellProps = ComponentProps<"td">
 
 export function TableCell({ className, ...props }: TableCellProps) {
   return (

@@ -1,9 +1,9 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { CircleIcon } from "lucide-react"
 
-export type RadioProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>
+export type RadioProps = ComponentProps<typeof RadioGroupPrimitive.Item>
 
 export function Radio({ className, ...props }: RadioProps) {
   return (

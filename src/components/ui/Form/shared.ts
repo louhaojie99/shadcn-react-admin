@@ -1,5 +1,5 @@
 import { type FieldValues, type FieldPath, useFormContext, useFormState } from "react-hook-form"
-import * as React from "react"
+import { createContext, useContext } from "react"
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
@@ -8,13 +8,11 @@ type FormFieldContextValue<
   name: TName
 }
 
-export const FormFieldContext = React.createContext<FormFieldContextValue>(
-  {} as FormFieldContextValue,
-)
+export const FormFieldContext = createContext<FormFieldContextValue>({} as FormFieldContextValue)
 
 export const useFormField = () => {
-  const fieldContext = React.useContext(FormFieldContext)
-  const itemContext = React.useContext(FormItemContext)
+  const fieldContext = useContext(FormFieldContext)
+  const itemContext = useContext(FormItemContext)
   const { getFieldState } = useFormContext()
   const formState = useFormState({ name: fieldContext.name })
   const fieldState = getFieldState(fieldContext.name, formState)
@@ -39,4 +37,4 @@ type FormItemContextValue = {
   id: string
 }
 
-export const FormItemContext = React.createContext<FormItemContextValue>({} as FormItemContextValue)
+export const FormItemContext = createContext<FormItemContextValue>({} as FormItemContextValue)

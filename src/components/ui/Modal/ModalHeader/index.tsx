@@ -1,7 +1,7 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { cn } from "@/utils/lib/cn"
 
-export type ModalHeaderProps = React.ComponentProps<"div">
+export type ModalHeaderProps = ComponentProps<"div">
 
 export function ModalHeader({ className, ...props }: ModalHeaderProps) {
   return (

@@ -1,9 +1,9 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { CheckIcon } from "lucide-react"
 
-export type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root>
+export type CheckboxProps = ComponentProps<typeof CheckboxPrimitive.Root>
 
 export function Checkbox({ className, ...props }: CheckboxProps) {
   return (

@@ -1,9 +1,9 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/lib/cn"
 import { ChevronDownIcon } from "lucide-react"
 
-export type SelectTriggerProps = React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+export type SelectTriggerProps = ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "sm" | "default"
 }
 
