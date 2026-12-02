@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from "react"
 
-import bg from "@/assets/login-bg.webp"
+import bg from "@/assets/bg.png"
 import reactLogo from "@/assets/react.svg"
 
 export type AuthCardProps = {
