@@ -1,84 +1,64 @@
 # 项目编码规范
 
-## 样式
+## 规范文件维护
 
-- 统一使用 Tailwind CSS 工具类编写样式，禁止手写 CSS 样式规则。
+- 只有用户主动要求新增或修改项目规范时，AI 才能编辑 `AGENTS.md`，且改动仅限于用户要求的内容。
 
-## React
+## 目录与路由
 
-- React API 统一使用具名按需导入，禁止使用 `import * as React from "react"` 或默认导入后通过 `React.xxx` 调用。
-- 仅作为类型使用的 React API 必须通过 `import type` 导入。
+- 页面放在 `src/pages/<页面名>/`。仅供当前页面使用的子组件放在该页面的 `components/` 下。业务组件需要跨页面复用时，再提取到 `src/components/`。
+- `src/components/ui/` 存放与业务无关的基础组件。基础组件通过 Props 接收数据和回调，不直接导入页面模块或调用业务接口。页面、布局和业务组件优先复用这里已有的组件。
+- 路由在 `src/router/index.ts` 集中注册。页面需要路由级加载、提交或重定向时，在该页面目录的 `route.ts` 中定义相应的 `loader` 或 `action`。
 
-## 组件
+## React 组件
 
-- 页面、布局和业务组件优先复用 `@/components/ui` 中已有的组件。
-- 所有自定义 React 组件均使用 `const` 箭头函数定义并具名导出，禁止默认导出。
-- 组件的 Props 类型使用 `export type XxxProps` 单独定义。为其中声明的每个属性添加简洁的中文 JSDoc，包括嵌套对象和数组项的属性。透传的原生元素和第三方组件属性沿用其类型定义。
-- 普通有参组件使用 `export const Xxx: FC<XxxProps> = (props) => { ... }`，通过 `import type` 导入 `FC`。泛型组件使用泛型箭头函数，在参数上标注 Props 类型，以保留调用方的类型推断。无 Props 的组件使用空参数列表。
-- 组件只接收完整的 `props` 对象，禁止在参数列表中解构。在函数体开头解构组件使用的属性，可按需设置别名和默认值；后续直接使用解构得到的变量。
-- 需要透传剩余属性时，统一命名为 `restProps`，并将其展开到对应元素或子组件。仅整体透传时直接使用 `{...props}`，避免为了重命名而复制对象。
+### 导入与声明
+
+- React 运行时 API 使用具名导入。禁止使用 `import * as React from "react"` 或通过默认导入调用 `React.xxx`。仅用于类型的 React API 使用 `import type` 导入。
+- 所有自定义 React 组件使用 `const` 箭头函数定义并具名导出，禁止默认导出。
+- 普通有 Props 的组件使用 `export const Xxx: FC<XxxProps> = (props) => { ... }`。泛型组件使用泛型箭头函数，在 `props` 参数上标注 Props 类型，以保留调用方的类型推断。无 Props 的组件使用空参数列表 `()`。
 - 导入区、Props 类型声明、组件定义及其他独立代码块之间保留一个空行。
 
-以 `src/components/AsyncButton/index.tsx` 为例：
+### Props 与透传
 
-```tsx
-import type { FC, MouseEvent } from "react"
-import { useState } from "react"
-import { Button, type ButtonProps } from "@/components/ui/Button"
+- 使用 `export type XxxProps` 单独定义组件的 Props 类型。自定义属性逐项添加简洁的中文 JSDoc，包括嵌套对象的属性和数组中对象项的属性。
+- 自定义回调在 Props 类型中明确声明参数和返回类型。透传的原生元素或第三方组件属性（含回调）沿用其类型定义。
+- 有 Props 的组件接收完整的 `props` 对象。在函数体开头解构所用属性，按需设置别名和默认值，后续直接使用解构得到的变量。禁止在参数列表中解构。
+- 解构后需要透传剩余属性时，统一命名为 `restProps`，并展开到对应元素或子组件。仅整体透传时，直接使用 `{...props}`。
 
-export type AsyncButtonProps = Omit<ButtonProps, "onClick"> & {
-  /** 点击时调用，返回 Promise 时自动显示加载状态。 */
-  onClick?: (event: MouseEvent<HTMLButtonElement>) => void | PromiseLike<unknown>
-}
+组件声明、回调签名和属性透传可参考 [AsyncButton](src/components/AsyncButton/index.tsx)。
 
-export const AsyncButton: FC<AsyncButtonProps> = (props) => {
-  const { onClick: onButtonClick, loading = false, ...restProps } = props
+### 状态与渲染
 
-  const [pending, setPending] = useState(false)
+- 将 props 及其包含的对象和数组视为只读。能从当前 props 或 state 推导出的值在渲染时计算，避免重复保存为 state。
+- 在 Effect 中注册监听器、建立订阅或启动定时器时，在同一个 Effect 返回的清理函数中移除监听器、取消订阅或清除定时器。
+- 列表项可能插入、删除或重排时，使用同级唯一且稳定的标识作为 `key`，例如数据项的 `id`。禁止在这些列表中使用数组下标作为 `key`。
 
-  const handleClick = async (event: MouseEvent<HTMLButtonElement>) => {
-    const result = onButtonClick?.(event)
+### 文件大小与拆分
 
-    if (!result || typeof result.then !== "function") return
+- **每个新建的页面或组件文件最多 350 行**，拆出的子组件文件也单独计数。行数包括导入、类型、注释和空行。禁止通过压缩代码或删除空行规避上限。
+- 对已有超过 350 行的文件做局部修复时，可以保留现有结构。向这类文件新增独立功能时，将功能放入单独模块。重构时按职责拆分。
+- 简单派生表达式可就地编写。复杂或重复的纯计算、数据转换提取为函数。多个组件需要复用的状态管理逻辑或副作用封装为自定义 Hook（`useXxx`）。承担独立渲染职责的界面区块拆为子组件。
 
-    setPending(true)
+## 样式
 
-    try {
-      await result
-    } finally {
-      setPending(false)
-    }
-  }
-
-  return <Button {...restProps} loading={loading || pending} onClick={handleClick} />
-}
-```
-
-## 工具函数（`src/utils`）
-
-- 统一使用 `const` 箭头函数并具名导出，禁止使用 `function` 声明工具函数。
-- 每个工具函数都必须添加简洁的中文 JSDoc，说明用途，必要时注明特殊返回行为。
-
-```ts
-/** 合并类名并处理 Tailwind 样式冲突。 */
-export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
-```
+- 统一使用 Tailwind CSS 工具类编写样式，禁止手写 CSS 样式规则。项目现有的主题配置和全局基础样式位于 `src/styles/`。
 
 ## 服务层（`src/services`）
 
-- 仅用于类型定义和接口基础封装，禁止编写业务代码。
-- 接口函数应基于项目统一的 Axios 请求封装，仅接收接口所需的 `params` 或 `data`，禁止透传完整的 Axios 配置。
-- 接口的请求参数、请求体和响应数据类型统一抽取到 `src/services/types.ts`，禁止在其他服务文件中重复定义。
-- `types.ts` 中的类型统一具名导出，其他服务文件通过 `import type * as ApiTypes from "./types"` 导入，并使用 `ApiTypes.xxx` 引用类型，禁止声明 TypeScript `namespace`。
-- 每个类型及其每一个属性都必须添加简洁的中文 JSDoc，说明含义；接口函数必须标注准确的返回类型。
-- 文件内所有函数统一使用 `const` 箭头函数，禁止使用 `function` 声明；接口函数必须具名导出，并添加简洁的中文 JSDoc 说明接口用途。
-- 服务文件仅保留当前接口所需的类型和请求函数，禁止添加无关内容。
+- 服务层仅负责接口类型定义和 HTTP 请求封装，每个服务文件只保留对应接口所需的内容，禁止编写业务逻辑。现有的 `src/services/auth.ts` 是本地登录演示，新增后端接口时参照下方示例。
+- 接口函数统一使用 `@/utils/request` 导出的 `request`。函数参数仅包含接口所需的 `params` 或 `data`，禁止向调用方透传完整的请求配置。
+- 请求参数、请求体和响应数据类型集中在 `src/services/types.ts` 中定义并具名导出。每个类型及其每个属性都添加简洁的中文 JSDoc。
+- 其他服务文件统一使用 `import type * as ApiTypes from "./types"` 导入接口类型，通过 `ApiTypes.Xxx` 引用。禁止重复定义接口类型或声明 TypeScript `namespace`。
+- 服务文件内所有函数使用 `const` 箭头函数。接口函数必须具名导出，添加简洁的中文 JSDoc 说明用途，并显式标注准确的返回类型。
 
-`src/services/types.ts`：
+### 接口示例
+
+`src/services/types.ts` 中的类型示例
 
 ```ts
 /** 用户列表查询参数。 */
-export interface UserListParams {
+export type UserListParams = {
   /** 模糊搜索关键词。 */
   keyword?: string
   /** 当前页码。 */
@@ -110,11 +90,10 @@ export interface CreateUserData {
 }
 ```
 
-`src/services/user.ts`：
+`src/services/user.ts` 中的请求函数示例
 
 ```ts
 import { request } from "@/utils/request"
-
 import type * as ApiTypes from "./types"
 
 /** 获取用户列表。 */
@@ -129,3 +108,13 @@ export const createUser = (data: ApiTypes.CreateUserData): Promise<ApiTypes.User
   return request.post<ApiTypes.UserItem>("/users", data)
 }
 ```
+
+## 工具函数（`src/utils`）
+
+- 工具函数使用 `const` 箭头函数并具名导出，禁止使用 `function` 声明。
+- 每个工具函数都添加简洁的中文 JSDoc，说明用途，必要时注明特殊返回行为。可参考 [cn](src/utils/lib/cn.ts)。
+
+## 测试与验证
+
+- 不写单元测试文件。
+- 按改动选择检查命令。`pnpm lint` 检查代码，`pnpm format:check` 检查格式，`pnpm typecheck` 检查类型。需要验证构建时运行 `pnpm build`，该命令已包含类型检查。
