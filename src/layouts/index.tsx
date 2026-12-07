@@ -17,7 +17,7 @@ export const Layout = () => {
         )}
       >
         <Header />
-        <main className="min-h-[calc(100svh-4rem)]" aria-label="工作台">
+        <main className="min-h-[calc(100svh-4rem)]" aria-label="主内容">
           <Outlet />
         </main>
       </div>

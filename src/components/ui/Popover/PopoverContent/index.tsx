@@ -5,7 +5,7 @@ import { cn } from "@/utils/lib/cn"
 export type PopoverContentProps = ComponentProps<typeof PopoverPrimitive.Content>
 
 export const PopoverContent: FC<PopoverContentProps> = (props) => {
-  const { className, align = "center", sideOffset = 4, ...restProps } = props
+  const { className, children, align = "center", sideOffset = 8, ...restProps } = props
 
   return (
     <PopoverPrimitive.Portal>
@@ -18,7 +18,14 @@ export const PopoverContent: FC<PopoverContentProps> = (props) => {
           className,
         )}
         {...restProps}
-      />
+      >
+        {children}
+        <PopoverPrimitive.Arrow
+          width={14}
+          height={7}
+          className="fill-popover stroke-border stroke-1"
+        />
+      </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )
 }

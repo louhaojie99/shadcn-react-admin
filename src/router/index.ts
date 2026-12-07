@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router"
 import { Layout } from "@/layouts"
+import { FrontendAssets } from "@/pages/FrontendAssets"
 import { Login } from "@/pages/Login"
 import { loginAction, loginLoader } from "@/pages/Login/route"
 import { NotFound } from "@/pages/NotFound"
@@ -17,6 +18,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Workspace,
+      },
+      {
+        path: "src/components",
+        Component: FrontendAssets,
       },
     ],
   },

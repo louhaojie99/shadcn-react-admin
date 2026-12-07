@@ -1,7 +1,9 @@
+import { useState } from "react"
 import { Form } from "react-router"
 import { ChevronDown, LogOut, Menu } from "lucide-react"
 import { Button, Drawer, Popover, PopoverContent, PopoverTrigger } from "@/components/ui"
 import { Brand } from "../Brand"
+import { Navigation } from "../Navigation"
 
 export const AccountMenu = () => {
   return (
@@ -44,10 +46,14 @@ export const AccountMenu = () => {
 }
 
 export const Header = () => {
+  const [navigationOpen, setNavigationOpen] = useState(false)
+
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center border-b bg-[#f8f9fb] px-4 sm:px-6">
       <div className="mr-3 lg:hidden">
         <Drawer
+          open={navigationOpen}
+          onOpenChange={setNavigationOpen}
           side="left"
           title={<Brand />}
           description="管理后台导航"
@@ -58,7 +64,9 @@ export const Header = () => {
             </Button>
           }
         >
-          <div className="border-t" />
+          <div className="flex-1 border-t px-3 py-4">
+            <Navigation onNavigate={() => setNavigationOpen(false)} />
+          </div>
         </Drawer>
       </div>
       <div className="ml-auto">

@@ -3,6 +3,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Button } from "@/components/ui"
 import { cn } from "@/utils/lib/cn"
 import { Brand } from "../Brand"
+import { Navigation } from "../Navigation"
 
 export type AsideProps = {
   /** 是否收起侧边栏。 */
@@ -45,6 +46,9 @@ export const Aside: FC<AsideProps> = (props) => {
         >
           {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
+      </div>
+      <div className={cn("flex-1 py-4", collapsed ? "px-5" : "px-3")}>
+        <Navigation collapsed={collapsed} />
       </div>
     </aside>
   )
