@@ -51,15 +51,21 @@ pnpm format:check # Check formatting
 .
 ├── .husky/               # Git hooks
 ├── src/
-│   ├── assets/           # Static assets
-│   ├── components/ui/    # Shared UI components
+│   ├── assets/           # Global static assets
+│   │   ├── fonts/        # Font files
+│   │   ├── icons/        # SVG and other icon assets
+│   │   ├── images/       # Image assets
+│   │   └── videos/       # Video assets
+│   ├── components/       # Business components shared across pages
+│   │   └── ui/           # Business-agnostic base UI components
 │   ├── constants/        # Global constants
 │   ├── hocs/             # Higher-order components
 │   ├── hooks/            # Shared React hooks
 │   ├── layouts/          # Admin layouts
-│   ├── pages/            # Pages and route definitions
+│   ├── pages/            # Pages and page-private modules
 │   ├── router/           # Router configuration
 │   ├── services/         # API types and services
+│   ├── stores/           # Global stores organized by business domain
 │   ├── styles/           # Tailwind entry and theme variables
 │   ├── types/            # Global type definitions
 │   └── utils/

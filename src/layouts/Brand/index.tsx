@@ -1,5 +1,5 @@
 import type { FC } from "react"
-import reactLogo from "@/assets/react.svg"
+import reactLogo from "@/assets/icons/react.svg"
 
 export type BrandProps = {
   /** 是否仅显示品牌图标。 */

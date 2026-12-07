@@ -51,15 +51,21 @@ pnpm format:check # 检查文件格式
 .
 ├── .husky/               # Git Hooks
 ├── src/
-│   ├── assets/           # 静态资源
-│   ├── components/ui/    # 通用 UI 组件
+│   ├── assets/           # 全局静态资源
+│   │   ├── fonts/        # 字体文件
+│   │   ├── icons/        # SVG 等图标资源
+│   │   ├── images/       # 图片资源
+│   │   └── videos/       # 视频资源
+│   ├── components/       # 跨页面复用的业务组件
+│   │   └── ui/           # 与业务无关的基础 UI 组件
 │   ├── constants/        # 全局常量
 │   ├── hocs/             # 高阶组件
 │   ├── hooks/            # 通用 React Hooks
 │   ├── layouts/          # 后台布局
-│   ├── pages/            # 页面与页面路由配置
+│   ├── pages/            # 页面与页面私有模块
 │   ├── router/           # 路由配置
 │   ├── services/         # 接口类型与服务封装
+│   ├── stores/           # 按业务域拆分的全局状态仓库
 │   ├── styles/           # Tailwind 入口与主题变量
 │   ├── types/            # 全局类型定义
 │   └── utils/

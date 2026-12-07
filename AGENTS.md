@@ -1,5 +1,10 @@
 # 项目编码规范
 
+## Git 规则
+
+- 默认不自动提交代码。仅当用户发送【生成commit】时生成 Commit Message 文本，不执行任何 Git 命令。
+- Commit Message 遵循 Commitlint Angular 规范，使用中文，格式为 `<type>(<scope>): <subject>`。
+
 ## 规范文件维护
 
 - 只有用户主动要求新增或修改项目规范时，AI 才能编辑 `AGENTS.md`，且改动仅限于用户要求的内容。
@@ -9,6 +14,10 @@
 - 页面放在 `src/pages/<页面名>/`。仅供当前页面使用的子组件放在该页面的 `components/` 下。业务组件需要跨页面复用时，再提取到 `src/components/`。
 - `src/components/ui/` 存放与业务无关的基础组件。基础组件通过 Props 接收数据和回调，不直接导入页面模块或调用业务接口。页面、布局和业务组件优先复用这里已有的组件。
 - 路由在 `src/router/index.ts` 集中注册。页面需要路由级加载、提交或重定向时，在该页面目录的 `route.ts` 中定义相应的 `loader` 或 `action`。
+- 仅供当前页面或业务模块使用的纯计算、校验、数据转换和错误映射放在对应模块的 `helpers/` 下；业务专用 Hook 放在对应模块的 `hooks/` 下。
+- 业务模块内不设置 `stores/`。确需使用全局状态仓库时，统一放在 `src/stores/` 下并按业务域拆分；组件或页面的局部状态仍由组件、表单或业务 Hook 管理。
+- 不得仅为了缩短页面文件而将业务逻辑移动到全局 `src/utils/`、`src/hooks/` 或 `src/stores/`，是否提升到全局目录以实际复用范围为准。
+- 图片、SVG 图标、字体和视频分别放在 `src/assets/images/`、`src/assets/icons/`、`src/assets/fonts/` 和 `src/assets/videos/`。仅供单个业务模块使用且无需跨模块复用的资源，可以就近放在该模块的 `assets/` 下。
 
 ## React 组件
 
@@ -51,6 +60,9 @@
 - 请求参数、请求体和响应数据类型集中在 `src/services/types.ts` 中定义并具名导出。每个类型及其每个属性都添加简洁的中文 JSDoc。
 - 其他服务文件统一使用 `import type * as ApiTypes from "./types"` 导入接口类型，通过 `ApiTypes.Xxx` 引用。禁止重复定义接口类型或声明 TypeScript `namespace`。
 - 服务文件内所有函数使用 `const` 箭头函数。接口函数必须具名导出，添加简洁的中文 JSDoc 说明用途，并显式标注准确的返回类型。
+- 请求层负责保留 HTTP 状态码和服务端错误数据，并抛出结构化请求错误。禁止在请求层直接显示 Toast、Notification 或页面提示文案。
+- 接口错误到用户提示、表单字段或页面状态的映射属于业务逻辑，放在对应页面或业务模块的 `helpers/` 中。
+- 页面和组件优先依据稳定的业务错误码处理错误，禁止依赖服务端错误文案进行流程判断。
 
 ### 接口示例
 
@@ -111,6 +123,9 @@ export const createUser = (data: ApiTypes.CreateUserData): Promise<ApiTypes.User
 
 ## 工具函数（`src/utils`）
 
+- 工具文件使用小驼峰命名，例如 `authSession.ts`。
+- 与具体业务无关、可在整个应用复用的工具放在 `src/utils/`；仅服务于某个页面或业务模块的函数放在对应模块的 `helpers/`。
+- 工具函数提升到全局目录前，应确认其不依赖页面组件、业务状态、业务接口或特定业务文案。
 - 工具函数使用 `const` 箭头函数并具名导出，禁止使用 `function` 声明。
 - 每个工具函数都添加简洁的中文 JSDoc，说明用途，必要时注明特殊返回行为。可参考 [cn](src/utils/lib/cn.ts)。
 
