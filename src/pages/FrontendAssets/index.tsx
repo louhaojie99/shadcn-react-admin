@@ -4,7 +4,7 @@ import { OverlayPreviews } from "./components/OverlayPreviews"
 
 export const FrontendAssets = () => {
   return (
-    <div className="mx-auto w-full max-w-[96rem] px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto w-full max-w-384 px-4 py-6 sm:px-6 sm:py-8">
       <header className="mb-8 max-w-2xl">
         <h1 className="text-xl font-semibold tracking-tight">前端资产</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
