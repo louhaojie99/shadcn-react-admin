@@ -1,4 +1,4 @@
-import { sleep } from "@/utils/lib/sleep"
+import { sleep } from "@/utils/sleep"
 import type * as ApiTypes from "./types"
 
 const DEMO: ApiTypes.DemoAccount = { username: "admin", password: "admin" }

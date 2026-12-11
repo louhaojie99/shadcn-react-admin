@@ -1,7 +1,6 @@
 import {
   Button,
   Drawer,
-  Message,
   Modal,
   ModalContent,
   ModalDescription,
@@ -9,7 +8,6 @@ import {
   ModalHeader,
   ModalTitle,
   ModalTrigger,
-  Notification,
   Popconfirm,
   Popover,
   PopoverContent,
@@ -25,6 +23,8 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
+  Tooltip,
+  Space,
   showMessage,
   showNotification,
 } from "@/components/ui"
@@ -33,6 +33,16 @@ import { PreviewCard } from "./PreviewCard"
 export const OverlayPreviews = () => {
   return (
     <>
+      <PreviewCard
+        title="Tooltip"
+        description="在悬停或键盘聚焦时显示提示。"
+        path="src/components/ui/Tooltip"
+      >
+        <Tooltip content="查看更多组件说明">
+          <Button variant="outline">查看说明</Button>
+        </Tooltip>
+      </PreviewCard>
+
       <PreviewCard
         title="Select"
         description="带分组和选中状态的下拉选择。"
@@ -89,14 +99,14 @@ export const OverlayPreviews = () => {
 
       <PreviewCard
         title="Modal"
-        description="用于聚焦处理独立任务的居中弹窗。"
+        description="用于聚焦处理独立任务的居中弹窗，支持自定义遮罩。"
         path="src/components/ui/Modal"
       >
         <Modal>
           <ModalTrigger asChild>
             <Button>打开弹窗</Button>
           </ModalTrigger>
-          <ModalContent>
+          <ModalContent overlayClassName="bg-black/35">
             <ModalHeader>
               <ModalTitle>组件配置</ModalTitle>
               <ModalDescription>这里展示 Modal 组件族的完整组合效果。</ModalDescription>
@@ -134,26 +144,42 @@ export const OverlayPreviews = () => {
           <Button variant="outline" onClick={() => showMessage("操作已完成")}>
             显示消息
           </Button>
-          <Message />
         </div>
       </PreviewCard>
 
       <PreviewCard
         title="Notification"
-        description="展示可关闭且信息更完整的通知。"
+        description="支持成功、信息、警告和错误四种通知状态。"
         path="src/components/ui/Notification"
       >
-        <div>
+        <Space wrap>
+          <Button
+            variant="outline"
+            onClick={() => showNotification("更新完成", { type: "success" })}
+          >
+            成功
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => showNotification("有新的组件可用", { type: "info" })}
+          >
+            信息
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => showNotification("部分配置尚未保存", { type: "warning" })}
+          >
+            警告
+          </Button>
           <Button
             variant="outline"
             onClick={() =>
-              showNotification("组件更新完成", { description: "前端资产已同步最新状态。" })
+              showNotification("更新失败", { type: "error", description: "请稍后重试。" })
             }
           >
-            显示通知
+            错误
           </Button>
-          <Notification />
-        </div>
+        </Space>
       </PreviewCard>
     </>
   )

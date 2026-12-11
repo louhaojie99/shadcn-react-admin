@@ -1,7 +1,7 @@
 import type { FC, ComponentProps } from "react"
 import { useId } from "react"
 import { FormItemContext } from "@/components/ui/Form/shared"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type FormItemProps = ComponentProps<"div">
 

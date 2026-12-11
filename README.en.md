@@ -50,6 +50,7 @@ pnpm format:check # Check formatting
 ```text
 .
 ├── .husky/               # Git hooks
+├── .vscode/              # Editor settings and recommended extensions
 ├── src/
 │   ├── assets/           # Global static assets
 │   │   ├── fonts/        # Font files
@@ -61,24 +62,42 @@ pnpm format:check # Check formatting
 │   ├── constants/        # Global constants
 │   ├── hocs/             # Higher-order components
 │   ├── hooks/            # Shared React hooks
-│   ├── layouts/          # Admin layouts
-│   ├── pages/            # Pages and page-private modules
-│   ├── router/           # Router configuration
-│   ├── services/         # API types and services
-│   ├── stores/           # Global stores organized by business domain
-│   ├── styles/           # Tailwind entry and theme variables
+│   ├── layouts/          # Admin page shell, header and navigation
+│   ├── pages/            # Pages and page-specific modules
+│   ├── router/           # Routing modules
+│   │   ├── routes/       # Route loaders and actions
+│   │   └── index.ts      # Central route registration
+│   ├── services/         # API types and request functions
+│   │   ├── auth.ts       # Demo authentication service
+│   │   └── types.ts      # Shared API type definitions
+│   ├── stores/           # Reserved for global state stores
+│   ├── styles/           # Global styles
+│   │   ├── base.css      # Base styles
+│   │   ├── index.css     # Tailwind CSS entry point
+│   │   └── theme.css     # Theme variables
 │   ├── types/            # Global type definitions
-│   └── utils/
-│       ├── lib/          # Shared utilities
-│       └── request/      # Fetch API wrapper
+│   ├── utils/            # Shared utilities
+│   │   ├── request/      # Fetch API wrapper
+│   │   ├── cn.ts         # CSS class merging
+│   │   ├── date.ts       # Date utilities
+│   │   ├── file.ts       # File utilities
+│   │   ├── json.ts       # JSON utilities
+│   │   └── sleep.ts      # Asynchronous delay
+│   ├── App.tsx           # Root application component
+│   └── main.tsx          # Application entry point
+├── .env.example          # Example environment variables
 ├── AGENTS.md             # Coding guidelines
 ├── DESIGN.md             # UI and design guidelines
-├── components.json       # shadcn/ui configuration
 ├── commitlint.config.ts  # Commitlint configuration
-├── lint-staged.config.ts # Staged-file checks
+├── components.json       # shadcn/ui configuration
+├── index.html            # HTML entry point
+├── lint-staged.config.ts  # Staged-file checks
 ├── oxfmt.config.ts       # Oxfmt configuration
 ├── oxlint.config.ts      # Oxlint configuration
 ├── package.json          # Dependencies and scripts
+├── pnpm-lock.yaml        # Dependency lockfile
+├── pnpm-workspace.yaml   # pnpm project configuration
+├── tsconfig.json         # TypeScript configuration
 ├── vercel.json           # Vercel deployment configuration
 └── vite.config.ts        # Vite configuration
 ```

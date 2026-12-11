@@ -1,6 +1,6 @@
 export { Button, type ButtonProps } from "./Button"
 export { Divider, type DividerProps } from "./Divider"
-export { Space, type SpaceProps } from "./Space"
+export { Space, SpaceCompact, type SpaceProps, type SpaceCompactProps } from "./Space"
 export { Steps, type StepsProps } from "./Steps"
 export { Tabs, type TabsProps } from "./Tabs"
 export { Checkbox, type CheckboxProps } from "./Checkbox"
@@ -62,8 +62,15 @@ export { ModalOverlay, type ModalOverlayProps } from "./Modal/ModalOverlay"
 export { ModalPortal, type ModalPortalProps } from "./Modal/ModalPortal"
 export { ModalTitle, type ModalTitleProps } from "./Modal/ModalTitle"
 export { ModalTrigger, type ModalTriggerProps } from "./Modal/ModalTrigger"
-export { Notification, type NotificationProps, showNotification } from "./Notification"
+export {
+  Notification,
+  type NotificationProps,
+  type NotificationType,
+  type ShowNotificationOptions,
+  showNotification,
+} from "./Notification"
 export { Popconfirm, type PopconfirmProps } from "./Popconfirm"
 export { Spin, type SpinProps } from "./Spin"
 export { Skeleton, type SkeletonProps } from "./Skeleton"
 export { useFormField } from "./Form/shared"
+export { Tooltip, TooltipProvider, type TooltipProps, type TooltipProviderProps } from "./Tooltip"

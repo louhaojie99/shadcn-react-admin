@@ -9,12 +9,13 @@
     "build": "pnpm typecheck && vite build",
     "preview": "vite preview",
     "prepare": "husky",
-    "lint": "oxlint --deny-warnings .",
+    "lint": "oxlint --deny-warnings . && pnpm typecheck",
     "lint:fix": "oxlint --fix --deny-warnings .",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check ."
   },
   "dependencies": {
+    "ahooks": "^3.11.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.84.0",

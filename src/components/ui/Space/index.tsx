@@ -1,5 +1,8 @@
 import type { FC, ComponentProps } from "react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
+import { SpaceCompact } from "./SpaceCompact"
+
+export { SpaceCompact, type SpaceCompactProps } from "./SpaceCompact"
 
 export type SpaceProps = ComponentProps<"div"> & {
   /** 子元素排列方向。 */
@@ -10,7 +13,7 @@ export type SpaceProps = ComponentProps<"div"> & {
   wrap?: boolean
 }
 
-export const Space: FC<SpaceProps> = (props) => {
+export const SpaceRoot: FC<SpaceProps> = (props) => {
   const { direction = "horizontal", size = 8, wrap = false, style, className, ...restProps } = props
 
   return (
@@ -26,3 +29,5 @@ export const Space: FC<SpaceProps> = (props) => {
     />
   )
 }
+
+export const Space = Object.assign(SpaceRoot, { Compact: SpaceCompact })

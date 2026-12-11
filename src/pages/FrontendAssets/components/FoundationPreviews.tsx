@@ -21,7 +21,7 @@ import {
   Upload,
 } from "@/components/ui"
 import reactLogo from "@/assets/icons/react.svg"
-import { sleep } from "@/utils/lib/sleep"
+import { sleep } from "@/utils/sleep"
 import { PreviewCard } from "./PreviewCard"
 
 const tabs = [
@@ -166,10 +166,13 @@ export const FoundationPreviews = () => {
 
       <PreviewCard
         title="Tabs"
-        description="组织同一上下文中的分区内容。"
+        description="组织同一上下文中的分区内容，支持默认与下划线两种样式。"
         path="src/components/ui/Tabs"
       >
-        <Tabs label="组件说明" items={tabs} defaultValue="preview" />
+        <div className="grid w-full gap-5">
+          <Tabs label="组件说明" items={tabs} defaultValue="preview" />
+          <Tabs label="下划线标签" items={tabs} variant="underline" defaultValue="preview" />
+        </div>
       </PreviewCard>
 
       <PreviewCard
@@ -195,6 +198,9 @@ export const FoundationPreviews = () => {
         <div className="grid w-full gap-2">
           <Skeleton className="h-4 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
+          <Skeleton asChild className="h-10 w-full">
+            <span />
+          </Skeleton>
         </div>
       </PreviewCard>
 
@@ -220,6 +226,23 @@ export const FoundationPreviews = () => {
           <Badge variant="outline">TypeScript</Badge>
           <Badge variant="outline">Tailwind CSS</Badge>
         </Space>
+      </PreviewCard>
+
+      <PreviewCard
+        title="Space.Compact"
+        description="支持横向或纵向紧凑排列的组合控件。"
+        path="src/components/ui/Space/SpaceCompact.tsx"
+      >
+        <div className="grid w-full gap-3">
+          <Space.Compact block>
+            <Input aria-label="搜索关键词" placeholder="搜索关键词" />
+            <Button variant="outline">搜索</Button>
+          </Space.Compact>
+          <Space.Compact direction="vertical" className="w-fit">
+            <Button variant="outline">上一项</Button>
+            <Button variant="outline">下一项</Button>
+          </Space.Compact>
+        </div>
       </PreviewCard>
 
       <PreviewCard

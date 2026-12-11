@@ -1,6 +1,7 @@
 import { DataPreviews } from "./components/DataPreviews"
 import { FoundationPreviews } from "./components/FoundationPreviews"
 import { OverlayPreviews } from "./components/OverlayPreviews"
+import { SearchPreviews } from "./components/SearchPreviews"
 
 export const FrontendAssets = () => {
   return (
@@ -36,6 +37,7 @@ export const FrontendAssets = () => {
         </h2>
         <div className="grid gap-4 lg:grid-cols-2">
           <DataPreviews />
+          <SearchPreviews />
         </div>
       </section>
     </div>

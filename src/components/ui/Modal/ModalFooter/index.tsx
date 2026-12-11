@@ -1,5 +1,5 @@
 import type { FC, ComponentProps } from "react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { Button } from "@/components/ui/Button"
 

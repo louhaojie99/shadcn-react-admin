@@ -2,20 +2,22 @@ import type { FC, ComponentProps } from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { ModalPortal } from "@/components/ui/Modal/ModalPortal"
 import { ModalOverlay } from "@/components/ui/Modal/ModalOverlay"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 import { XIcon } from "lucide-react"
 
 export type ModalContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
   /** 是否显示右上角的关闭按钮。 */
   showCloseButton?: boolean
+  /** 遮罩层的样式类名。 */
+  overlayClassName?: string
 }
 
 export const ModalContent: FC<ModalContentProps> = (props) => {
-  const { className, children, showCloseButton = true, ...restProps } = props
+  const { className, children, showCloseButton = true, overlayClassName, ...restProps } = props
 
   return (
     <ModalPortal data-slot="dialog-portal">
-      <ModalOverlay />
+      <ModalOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(

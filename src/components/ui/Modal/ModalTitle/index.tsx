@@ -1,6 +1,6 @@
 import type { FC, ComponentProps } from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type ModalTitleProps = ComponentProps<typeof DialogPrimitive.Title>
 

@@ -7,8 +7,11 @@
   --color-foreground: #172033;
   --color-primary: #2563eb;
   --color-primary-foreground: #ffffff;
+  --color-primary-emphasis: var(--color-primary);
+  --color-primary-hover: color-mix(in oklab, var(--color-primary) 90%, transparent);
   --color-secondary: #eff6ff;
   --color-secondary-foreground: #1d4ed8;
+  --color-secondary-hover: color-mix(in oklab, var(--color-secondary) 80%, transparent);
   --color-accent: #eff6ff;
   --color-accent-foreground: #1d4ed8;
   --color-muted: #f8fafc;

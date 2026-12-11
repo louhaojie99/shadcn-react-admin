@@ -1,7 +1,7 @@
 import { Dialog } from "radix-ui"
 import type { FC, ComponentProps, ReactElement, ReactNode } from "react"
 import { X } from "lucide-react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type DrawerProps = ComponentProps<typeof Dialog.Root> & {
   /** 抽屉标题。 */

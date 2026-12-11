@@ -1,6 +1,6 @@
 import type { FC, ComponentProps } from "react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type RadioGroupProps = ComponentProps<typeof RadioGroupPrimitive.Root>
 

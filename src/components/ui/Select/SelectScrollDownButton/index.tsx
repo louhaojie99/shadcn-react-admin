@@ -1,6 +1,6 @@
 import type { FC, ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 import { ChevronDownIcon } from "lucide-react"
 
 export type SelectScrollDownButtonProps = ComponentProps<typeof SelectPrimitive.ScrollDownButton>

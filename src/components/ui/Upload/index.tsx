@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import type { FC, ReactNode } from "react"
 import { UploadIcon } from "lucide-react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 import { Button } from "../Button"
 import type { InputProps } from "../Input"
 

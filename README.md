@@ -50,6 +50,7 @@ pnpm format:check # 检查文件格式
 ```text
 .
 ├── .husky/               # Git Hooks
+├── .vscode/              # 编辑器设置与推荐扩展
 ├── src/
 │   ├── assets/           # 全局静态资源
 │   │   ├── fonts/        # 字体文件
@@ -61,24 +62,42 @@ pnpm format:check # 检查文件格式
 │   ├── constants/        # 全局常量
 │   ├── hocs/             # 高阶组件
 │   ├── hooks/            # 通用 React Hooks
-│   ├── layouts/          # 后台布局
-│   ├── pages/            # 页面与页面私有模块
-│   ├── router/           # 路由配置
-│   ├── services/         # 接口类型与服务封装
-│   ├── stores/           # 按业务域拆分的全局状态仓库
-│   ├── styles/           # Tailwind 入口与主题变量
+│   ├── layouts/          # 后台页面外壳、页头与导航
+│   ├── pages/            # 页面与页面专用模块
+│   ├── router/           # 路由模块
+│   │   ├── routes/       # 路由级 loader 和 action
+│   │   └── index.ts      # 集中注册路由
+│   ├── services/         # 接口类型与请求函数
+│   │   ├── auth.ts       # 登录演示服务
+│   │   └── types.ts      # 统一接口类型定义
+│   ├── stores/           # 全局状态仓库预留目录
+│   ├── styles/           # 全局样式
+│   │   ├── base.css      # 基础样式
+│   │   ├── index.css     # Tailwind CSS 入口
+│   │   └── theme.css     # 主题变量
 │   ├── types/            # 全局类型定义
-│   └── utils/
-│       ├── lib/          # 通用工具函数
-│       └── request/      # Fetch API 请求封装
+│   ├── utils/            # 通用工具函数
+│   │   ├── request/      # Fetch API 请求封装
+│   │   ├── cn.ts         # CSS 类名合并
+│   │   ├── date.ts       # 日期处理
+│   │   ├── file.ts       # 文件处理
+│   │   ├── json.ts       # JSON 处理
+│   │   └── sleep.ts      # 异步延时
+│   ├── App.tsx           # 应用根组件
+│   └── main.tsx          # 应用挂载入口
+├── .env.example          # 环境变量示例
 ├── AGENTS.md             # 项目编码规范
 ├── DESIGN.md             # 界面与设计规范
-├── components.json       # shadcn/ui 配置
 ├── commitlint.config.ts  # Commitlint 配置
-├── lint-staged.config.ts # 暂存文件检查配置
+├── components.json       # shadcn/ui 配置
+├── index.html            # HTML 入口
+├── lint-staged.config.ts  # 暂存文件检查配置
 ├── oxfmt.config.ts       # Oxfmt 配置
 ├── oxlint.config.ts      # Oxlint 配置
 ├── package.json          # 项目依赖与命令
+├── pnpm-lock.yaml        # 依赖锁定文件
+├── pnpm-workspace.yaml   # pnpm 项目配置
+├── tsconfig.json         # TypeScript 配置
 ├── vercel.json           # Vercel 部署配置
 └── vite.config.ts        # Vite 配置
 ```

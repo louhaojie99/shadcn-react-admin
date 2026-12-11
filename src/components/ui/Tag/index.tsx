@@ -1,5 +1,5 @@
 import type { FC, ComponentProps } from "react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 import { X } from "lucide-react"
 
 export type TagProps = ComponentProps<"span"> & {

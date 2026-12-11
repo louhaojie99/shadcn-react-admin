@@ -1,6 +1,6 @@
 import type { FC, ComponentProps, ReactNode } from "react"
 import { Check } from "lucide-react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type StepsProps = ComponentProps<"ol"> & {
   /** 当前步骤的索引，从 0 开始。 */

@@ -3,7 +3,7 @@ import { Modal } from "../Modal"
 import { ModalContent } from "../Modal/ModalContent"
 import { ModalTrigger } from "../Modal/ModalTrigger"
 import { ModalTitle } from "../Modal/ModalTitle"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type ImageProps = Omit<ComponentProps<"img">, "alt"> & {
   /** 图片的替代文本。 */

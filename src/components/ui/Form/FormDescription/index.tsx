@@ -1,6 +1,6 @@
 import type { FC, ComponentProps } from "react"
 import { useFormField } from "@/components/ui/Form/shared"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type FormDescriptionProps = ComponentProps<"p">
 

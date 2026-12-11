@@ -1,7 +1,7 @@
 import type { FC } from "react"
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Button } from "@/components/ui"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 import { Brand } from "../Brand"
 import { Navigation } from "../Navigation"
 
@@ -47,7 +47,7 @@ export const Aside: FC<AsideProps> = (props) => {
           {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
       </div>
-      <div className={cn("flex-1 py-4", collapsed ? "px-5" : "px-3")}>
+      <div className="flex-1 px-3 py-4">
         <Navigation collapsed={collapsed} />
       </div>
     </aside>

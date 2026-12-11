@@ -1,6 +1,6 @@
 import { Separator } from "radix-ui"
 import type { FC, ComponentProps } from "react"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type DividerProps = ComponentProps<typeof Separator.Root>
 

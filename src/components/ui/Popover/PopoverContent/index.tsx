@@ -1,11 +1,21 @@
 import type { FC, ComponentProps } from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
-export type PopoverContentProps = ComponentProps<typeof PopoverPrimitive.Content>
+export type PopoverContentProps = ComponentProps<typeof PopoverPrimitive.Content> & {
+  /** 是否显示指向触发元素的箭头。 */
+  showArrow?: boolean
+}
 
 export const PopoverContent: FC<PopoverContentProps> = (props) => {
-  const { className, children, align = "center", sideOffset = 8, ...restProps } = props
+  const {
+    className,
+    children,
+    align = "center",
+    sideOffset = 8,
+    showArrow = true,
+    ...restProps
+  } = props
 
   return (
     <PopoverPrimitive.Portal>
@@ -20,11 +30,13 @@ export const PopoverContent: FC<PopoverContentProps> = (props) => {
         {...restProps}
       >
         {children}
-        <PopoverPrimitive.Arrow
-          width={14}
-          height={7}
-          className="fill-popover stroke-border stroke-1"
-        />
+        {showArrow && (
+          <PopoverPrimitive.Arrow
+            width={14}
+            height={7}
+            className="fill-popover stroke-border stroke-1"
+          />
+        )}
       </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   )

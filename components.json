@@ -13,7 +13,7 @@
   "aliases": {
     "components": "@/components",
     "ui": "@/components/ui",
-    "utils": "@/utils/lib/cn",
+    "utils": "@/utils/cn",
     "lib": "@/lib",
     "hooks": "@/hooks"
   }

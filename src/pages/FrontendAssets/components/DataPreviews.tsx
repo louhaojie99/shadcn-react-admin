@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import {
   Badge,
@@ -34,7 +34,6 @@ const componentRows = [
 ]
 
 export const DataPreviews = () => {
-  const errorSummaryRef = useRef<HTMLDivElement>(null)
   const [submittedPhone, setSubmittedPhone] = useState("")
   const form = useForm<PreviewFormValues>({
     defaultValues: { phone: "" },
@@ -42,17 +41,11 @@ export const DataPreviews = () => {
   })
   const phoneError = form.formState.errors.phone
 
-  useEffect(() => {
-    if (form.formState.submitCount > 0 && phoneError) {
-      errorSummaryRef.current?.focus()
-    }
-  }, [form.formState.submitCount, phoneError])
-
   return (
     <>
       <PreviewCard
         title="Form"
-        description="手机号校验同时提供表单级汇总与字段级错误提示。"
+        description="手机号校验提供字段级错误提示。"
         path="src/components/ui/Form"
       >
         <Form {...form}>
@@ -61,26 +54,6 @@ export const DataPreviews = () => {
             noValidate
             onSubmit={form.handleSubmit(({ phone }) => setSubmittedPhone(phone))}
           >
-            {phoneError && (
-              <div
-                ref={errorSummaryRef}
-                role="alert"
-                tabIndex={-1}
-                aria-labelledby="phone-error-summary-title"
-                className="rounded-md border border-destructive/30 bg-destructive/5 p-3 outline-none focus-visible:ring-2 focus-visible:ring-destructive/30"
-              >
-                <p id="phone-error-summary-title" className="text-sm font-medium text-destructive">
-                  表单中有一项需要修改
-                </p>
-                <a
-                  href="#preview-phone"
-                  className="mt-1 inline-block text-sm text-destructive underline underline-offset-4"
-                  onClick={() => form.setFocus("phone")}
-                >
-                  手机号：{phoneError.message}
-                </a>
-              </div>
-            )}
             <FormField
               control={form.control}
               name="phone"
@@ -105,7 +78,7 @@ export const DataPreviews = () => {
                     />
                   </FormControl>
                   <FormDescription>请输入 11 位中国大陆手机号，例如 13812345678。</FormDescription>
-                  <FormMessage />
+                  <FormMessage role="alert" />
                 </FormItem>
               )}
             />

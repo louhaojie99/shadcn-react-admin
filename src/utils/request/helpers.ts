@@ -80,8 +80,19 @@ export const parseResponse = async (response: Response): Promise<unknown> => {
     return undefined
   }
 
-  const contentType = response.headers.get("Content-Type") ?? ""
-  return contentType.includes("application/json") ? JSON.parse(text) : text
+  const contentType = response.headers.get("Content-Type")?.split(";")[0]?.trim().toLowerCase()
+  if (contentType !== "application/json" && !contentType?.endsWith("+json")) {
+    return text
+  }
+
+  try {
+    return JSON.parse(text)
+  } catch (error) {
+    if (response.ok) throw error
+
+    // 保留代理或服务在异常响应中返回的原始内容及 HTTP 状态码。
+    return text
+  }
 }
 
 /** 从错误响应中提取提示信息。 */

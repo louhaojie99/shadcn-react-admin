@@ -1,7 +1,7 @@
 import type { FC, ComponentProps } from "react"
 import { Label as LabelPrimitive } from "radix-ui"
 import { useFormField } from "@/components/ui/Form/shared"
-import { cn } from "@/utils/lib/cn"
+import { cn } from "@/utils/cn"
 
 export type FormLabelProps = ComponentProps<typeof LabelPrimitive.Root>
 
