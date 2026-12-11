@@ -37,10 +37,9 @@ export const normalizeComponentColor = (value: unknown): string | undefined => {
 export const parseComponentPalette = (value: unknown): ComponentPalette | undefined => {
   if (typeof value !== "object" || value === null) return undefined
 
-  const { primary, secondary, accent } = value as Partial<Record<keyof ComponentPalette, unknown>>
-  const primaryColor = normalizeComponentColor(primary)
-  const secondaryColor = normalizeComponentColor(secondary)
-  const accentColor = normalizeComponentColor(accent)
+  const primaryColor = normalizeComponentColor("primary" in value ? value.primary : undefined)
+  const secondaryColor = normalizeComponentColor("secondary" in value ? value.secondary : undefined)
+  const accentColor = normalizeComponentColor("accent" in value ? value.accent : undefined)
 
   if (primaryColor && secondaryColor && accentColor) {
     return { primary: primaryColor, secondary: secondaryColor, accent: accentColor }

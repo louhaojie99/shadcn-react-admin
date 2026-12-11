@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { AsyncButton } from "@/components/AsyncButton"
 import {
   Badge,
@@ -41,6 +42,7 @@ const stepItems = [
 ]
 
 export const FoundationPreviews = () => {
+  const [showTag, setShowTag] = useState(true)
   return (
     <>
       <PreviewCard
@@ -83,9 +85,15 @@ export const FoundationPreviews = () => {
         path="src/components/ui/Tag"
       >
         <Space wrap size={8}>
-          <Tag onClose={() => undefined} closeLabel="移除 React 标签">
-            React
-          </Tag>
+          {showTag ? (
+            <Tag onClose={() => setShowTag(false)} closeLabel="移除 React 标签">
+              React
+            </Tag>
+          ) : (
+            <Button variant="link" size="xs" onClick={() => setShowTag(true)}>
+              恢复 React 标签
+            </Button>
+          )}
           <Tag>TypeScript</Tag>
         </Space>
       </PreviewCard>
@@ -161,7 +169,7 @@ export const FoundationPreviews = () => {
         description="在少量同层选项之间快速切换。"
         path="src/components/ui/Segmented"
       >
-        <Segmented options={segmentOptions} defaultValue="desktop" />
+        <Segmented aria-label="设备类型" options={segmentOptions} defaultValue="desktop" />
       </PreviewCard>
 
       <PreviewCard
@@ -234,7 +242,7 @@ export const FoundationPreviews = () => {
         path="src/components/ui/Space/SpaceCompact.tsx"
       >
         <div className="grid w-full gap-3">
-          <Space.Compact block>
+          <Space.Compact className="flex w-full">
             <Input aria-label="搜索关键词" placeholder="搜索关键词" />
             <Button variant="outline">搜索</Button>
           </Space.Compact>

@@ -1,40 +1,28 @@
-import { type FieldValues, type FieldPath, useFormContext, useFormState } from "react-hook-form"
+import { useFormContext, useFormState } from "react-hook-form"
 import { createContext, useContext } from "react"
 
-type FormFieldContextValue<
-  TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> = {
-  name: TName
-}
+export const FormFieldContext = createContext<{ name: string } | null>(null)
+export const FormItemContext = createContext<{ id: string } | null>(null)
 
-export const FormFieldContext = createContext<FormFieldContextValue>({} as FormFieldContextValue)
-
+/** 获取当前字段的校验状态和无障碍关联标识。 */
 export const useFormField = () => {
-  const fieldContext = useContext(FormFieldContext)
-  const itemContext = useContext(FormItemContext)
-  const { getFieldState } = useFormContext()
-  const formState = useFormState({ name: fieldContext.name })
-  const fieldState = getFieldState(fieldContext.name, formState)
+  const field = useContext(FormFieldContext)
+  const item = useContext(FormItemContext)
+  const form = useFormContext()
 
-  if (!fieldContext) {
-    throw new Error("useFormField should be used within <FormField>")
+  if (!form || !field || !item) {
+    throw new Error(
+      "FormLabel、FormControl、FormDescription 和 FormMessage 必须在 Form、FormField、FormItem 内使用。",
+    )
   }
 
-  const { id } = itemContext
+  const formState = useFormState({ control: form.control, name: field.name })
+  const fieldState = form.getFieldState(field.name, formState)
 
   return {
-    id,
-    name: fieldContext.name,
-    formItemId: `${id}-form-item`,
-    formDescriptionId: `${id}-form-item-description`,
-    formMessageId: `${id}-form-item-message`,
+    formItemId: `${item.id}-form-item`,
+    formDescriptionId: `${item.id}-form-item-description`,
+    formMessageId: `${item.id}-form-item-message`,
     ...fieldState,
   }
 }
-
-type FormItemContextValue = {
-  id: string
-}
-
-export const FormItemContext = createContext<FormItemContextValue>({} as FormItemContextValue)

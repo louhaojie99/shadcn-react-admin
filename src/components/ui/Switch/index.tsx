@@ -1,5 +1,3 @@
-"use client"
-
 import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/cn"
 import { Switch as SwitchPrimitive } from "radix-ui"

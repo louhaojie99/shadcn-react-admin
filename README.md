@@ -28,7 +28,7 @@ pnpm install
 pnpm dev
 ```
 
-开发服务器默认运行在 `http://localhost:5173`。
+开发服务器默认运行在 `http://localhost:10001`。
 
 演示账号与密码均为 `admin`。
 
@@ -58,12 +58,13 @@ pnpm format:check # 检查文件格式
 │   │   ├── icons/        # SVG 等图标资源
 │   │   ├── images/       # 图片资源
 │   │   └── videos/       # 视频资源
-│   ├── components/       # 跨页面复用的业务组件
+│   ├── components/       # 跨页面复用的业务与组合组件
 │   │   └── ui/           # 与业务无关的基础 UI 组件
 │   ├── constants/        # 全局常量
 │   ├── hocs/             # 高阶组件
 │   ├── hooks/            # 通用 React Hooks
 │   ├── layouts/          # 后台页面外壳、页头与导航
+│   ├── mocks/            # 本地接口演示数据
 │   ├── pages/            # 页面与页面专用模块
 │   ├── router/           # 路由模块
 │   │   ├── routes/       # 路由级 loader 和 action
@@ -71,7 +72,7 @@ pnpm format:check # 检查文件格式
 │   ├── services/         # 接口类型与请求函数
 │   │   ├── auth.ts       # 登录演示服务
 │   │   └── types.ts      # 统一接口类型定义
-│   ├── stores/           # 全局状态仓库预留目录
+│   ├── stores/           # 按业务域组织的全局状态
 │   ├── styles/           # 全局样式
 │   │   ├── base.css      # 基础样式
 │   │   ├── index.css     # Tailwind CSS 入口
@@ -88,7 +89,6 @@ pnpm format:check # 检查文件格式
 │   └── main.tsx          # 应用挂载入口
 ├── .env.example          # 环境变量示例
 ├── AGENTS.md             # 项目编码规范
-├── DESIGN.md             # 界面与设计规范
 ├── commitlint.config.ts  # Commitlint 配置
 ├── components.json       # shadcn/ui 配置
 ├── index.html            # HTML 入口
@@ -107,4 +107,3 @@ pnpm format:check # 检查文件格式
 
 - [开发指南](./docs/development.md)：管理后台和 Web 产品的开发提示词。
 - [AGENTS.md](./AGENTS.md)：项目编码与开发规范。
-- [DESIGN.md](./DESIGN.md)：界面与设计规范。

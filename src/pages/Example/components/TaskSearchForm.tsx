@@ -2,6 +2,7 @@ import type { FC } from "react"
 import { SearchForm, type SearchFormItem } from "@/components/SearchForm"
 import {
   DatePicker,
+  FormControl,
   Input,
   Select,
   SelectContent,
@@ -26,16 +27,27 @@ const items: SearchFormItem<TaskFilters>[] = [
   {
     name: "keyword",
     label: "关键词",
-    children: <Input placeholder="任务名称或编号" />,
+    render: (field) => (
+      <FormControl>
+        <Input {...field} placeholder="任务名称或编号" />
+      </FormControl>
+    ),
   },
   {
     name: "status",
     label: "任务状态",
-    children: (
-      <Select>
-        <SelectTrigger>
-          <SelectValue />
-        </SelectTrigger>
+    render: (field, disabled) => (
+      <Select
+        name={field.name}
+        value={field.value}
+        onValueChange={field.onChange}
+        disabled={disabled}
+      >
+        <FormControl>
+          <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+        </FormControl>
         <SelectContent position="popper" align="start">
           <SelectItem value="all">全部状态</SelectItem>
           {Object.entries(taskStatusLabels).map(([value, label]) => (
@@ -50,25 +62,36 @@ const items: SearchFormItem<TaskFilters>[] = [
   {
     name: "project",
     label: "所属项目",
-    children: <Input placeholder="输入项目名称" />,
+    render: (field) => (
+      <FormControl>
+        <Input {...field} placeholder="输入项目名称" />
+      </FormControl>
+    ),
   },
   {
     name: "assignee",
     label: "负责人",
-    children: <Input placeholder="输入负责人姓名" />,
+    render: (field) => (
+      <FormControl>
+        <Input {...field} placeholder="输入负责人姓名" />
+      </FormControl>
+    ),
   },
   {
     name: "priority",
     label: "优先级",
-    children: (field) => (
+    render: (field, disabled) => (
       <Select
         name={field.name}
-        value={field.value || "all"}
-        onValueChange={(value) => field.onChange(value === "all" ? "" : value)}
+        value={field.value}
+        onValueChange={field.onChange}
+        disabled={disabled}
       >
-        <SelectTrigger>
-          <SelectValue />
-        </SelectTrigger>
+        <FormControl>
+          <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+        </FormControl>
         <SelectContent position="popper" align="start">
           <SelectItem value="all">全部优先级</SelectItem>
           <SelectItem value="高">高</SelectItem>
@@ -78,11 +101,51 @@ const items: SearchFormItem<TaskFilters>[] = [
       </Select>
     ),
   },
-  { name: "team", label: "负责团队", children: <Input placeholder="输入团队名称" /> },
-  { name: "source", label: "任务来源", children: <Input placeholder="输入任务来源" /> },
-  { name: "createdDate", label: "创建日期", children: <DatePicker /> },
-  { name: "dueDateFrom", label: "截止日期（起）", children: <DatePicker /> },
-  { name: "dueDateTo", label: "截止日期（止）", children: <DatePicker /> },
+  {
+    name: "team",
+    label: "负责团队",
+    render: (field) => (
+      <FormControl>
+        <Input {...field} placeholder="输入团队名称" />
+      </FormControl>
+    ),
+  },
+  {
+    name: "source",
+    label: "任务来源",
+    render: (field) => (
+      <FormControl>
+        <Input {...field} placeholder="输入任务来源" />
+      </FormControl>
+    ),
+  },
+  {
+    name: "createdDate",
+    label: "创建日期",
+    render: ({ onChange, ...field }, disabled) => (
+      <FormControl>
+        <DatePicker {...field} onValueChange={onChange} disabled={disabled} />
+      </FormControl>
+    ),
+  },
+  {
+    name: "dueDateFrom",
+    label: "截止日期（起）",
+    render: ({ onChange, ...field }, disabled) => (
+      <FormControl>
+        <DatePicker {...field} onValueChange={onChange} disabled={disabled} />
+      </FormControl>
+    ),
+  },
+  {
+    name: "dueDateTo",
+    label: "截止日期（止）",
+    render: ({ onChange, ...field }, disabled) => (
+      <FormControl>
+        <DatePicker {...field} onValueChange={onChange} disabled={disabled} />
+      </FormControl>
+    ),
+  },
 ]
 
 export const TaskSearchForm: FC<TaskSearchFormProps> = (props) => {
@@ -93,7 +156,6 @@ export const TaskSearchForm: FC<TaskSearchFormProps> = (props) => {
       items={items}
       initialValues={defaultTaskFilters}
       showCollapse
-      labelPosition="top"
       loading={loading}
       onSearch={onSearch}
       onReset={onReset}

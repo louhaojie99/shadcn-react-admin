@@ -1,4 +1,5 @@
 import { useRef, useState, type FC } from "react"
+import { useControllableValue } from "ahooks"
 import { CalendarDays } from "lucide-react"
 import { cn } from "@/utils/cn"
 import { Button } from "../Button"
@@ -9,36 +10,45 @@ import { PopoverTrigger } from "../Popover/PopoverTrigger"
 import { DateCalendar } from "./DateCalendar"
 import { dateFormat } from "./calendarDate"
 
-export type DatePickerProps = Omit<InputProps, "type">
+export interface DatePickerProps extends Omit<
+  InputProps,
+  "type" | "value" | "defaultValue" | "onChange"
+> {
+  /** 当前日期，格式为 YYYY-MM-DD，空字符串表示未选择。 */
+  value?: string
+  /** 初始日期，格式为 YYYY-MM-DD。 */
+  defaultValue?: string
+  /** 手动输入、选择或清除日期后的值。 */
+  onValueChange?: (value: string) => void
+}
 
 export const DatePicker: FC<DatePickerProps> = (props) => {
-  const { className, min, max, step, value, defaultValue, disabled, readOnly, ...restProps } = props
-
+  const {
+    className,
+    min,
+    max,
+    step,
+    value,
+    defaultValue,
+    onValueChange: _onValueChange,
+    disabled,
+    readOnly,
+    onKeyDown,
+    ...restProps
+  } = props
+  const [date, setDate] = useControllableValue<string>(props, {
+    defaultValue: "",
+    trigger: "onValueChange",
+  })
   const anchorRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
-  const [openingField, setOpeningField] = useState<{ value: string; stepBase?: string }>()
   const canOpen = !disabled && !readOnly
   if (open && !canOpen) setOpen(false)
 
   const handleOpenChange = (nextOpen: boolean) => {
-    if (nextOpen) {
-      const input = anchorRef.current?.querySelector("input")
-      if (!canOpen || !input || input.matches(":disabled")) return
-      setOpeningField({ value: input.value, stepBase: input.getAttribute("value") ?? undefined })
-    }
+    if (nextOpen && (!canOpen || anchorRef.current?.querySelector("input")?.matches(":disabled")))
+      return
     setOpen(nextOpen)
-  }
-
-  const handleSelect = (nextValue: string) => {
-    const input = anchorRef.current?.querySelector("input")
-    setOpen(false)
-    if (!input || input.matches(":disabled") || input.readOnly || input.value === nextValue) return
-
-    // 走原生值设置器和输入事件，让 React 的 onChange 与表单字段一起更新。
-    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set
-    setValue?.call(input, nextValue)
-    input.dispatchEvent(new Event("input", { bubbles: true }))
-    input.dispatchEvent(new Event("change", { bubbles: true }))
   }
 
   return (
@@ -54,13 +64,13 @@ export const DatePicker: FC<DatePickerProps> = (props) => {
           min={min}
           max={max}
           step={step}
-          value={value}
-          defaultValue={defaultValue}
+          value={date ?? ""}
           disabled={disabled}
           readOnly={readOnly}
           className="appearance-none pr-10 tabular-nums [&::-webkit-calendar-picker-indicator]:hidden"
+          onChange={(event) => setDate(event.currentTarget.value)}
           onKeyDown={(event) => {
-            restProps.onKeyDown?.(event)
+            onKeyDown?.(event)
             if (!event.defaultPrevented && event.altKey && event.key === "ArrowDown" && canOpen) {
               event.preventDefault()
               handleOpenChange(true)
@@ -81,12 +91,17 @@ export const DatePicker: FC<DatePickerProps> = (props) => {
         </PopoverTrigger>
       </PopoverAnchor>
       <DateCalendar
-        value={String(value ?? openingField?.value ?? "")}
+        value={date ?? ""}
         min={min}
         max={max}
         step={step}
-        stepBase={openingField?.stepBase}
-        onSelect={(date) => handleSelect(date?.format(dateFormat) ?? "")}
+        stepBase={defaultValue ?? value}
+        onSelect={(selected) => {
+          setOpen(false)
+          if (canOpen && !anchorRef.current?.querySelector("input")?.matches(":disabled")) {
+            setDate(selected?.format(dateFormat) ?? "")
+          }
+        }}
       />
     </Popover>
   )

@@ -62,7 +62,6 @@ export const TaskDialog: FC<TaskDialogProps> = (props) => {
       }}
     >
       <ModalContent
-        className="max-h-[calc(100svh-2rem)] overflow-y-auto"
         showCloseButton={!pending}
         onCloseAutoFocus={onCloseAutoFocus}
         onInteractOutside={(event) => {
@@ -102,7 +101,12 @@ export const TaskDialog: FC<TaskDialogProps> = (props) => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-normal text-muted-foreground">任务状态</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange} disabled={pending}>
+                  <Select
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    disabled={pending}
+                  >
                     <FormControl>
                       <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
                         <SelectValue />

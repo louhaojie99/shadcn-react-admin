@@ -1,12 +1,13 @@
 import { Form, useActionData, useNavigation } from "react-router"
 
 import { Button, Checkbox, Input } from "@/components/ui"
+import type { loginAction } from "@/router/routes/login"
 import { demoAccount } from "@/services/auth"
 
 import { AuthCard } from "./components/AuthCard"
 
 export const Login = () => {
-  const error = useActionData<string>()
+  const error = useActionData<typeof loginAction>()
   const busy = useNavigation().state !== "idle"
 
   return (
@@ -56,7 +57,7 @@ export const Login = () => {
             {error}
           </p>
         )}
-        <Button className="h-11 w-full rounded-lg text-[15px]" type="submit" disabled={busy}>
+        <Button className="h-11 w-full rounded-lg text-[15px]" type="submit" loading={busy}>
           {busy ? "正在登录…" : "登录"}
         </Button>
       </Form>

@@ -1,4 +1,5 @@
-import type { FC, FormEvent } from "react"
+import type { FC, SubmitEvent } from "react"
+import { clamp, sortBy, uniq } from "lodash-es"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "../Button"
 import { InputNumber } from "../InputNumber"
@@ -38,8 +39,9 @@ export const Pagination: FC<PaginationProps> = (props) => {
     onPageChange,
     onPageSizeChange,
   } = props
-  const pageCount = Math.max(1, Math.ceil(total / pageSize))
-  const currentPage = Math.min(page, pageCount)
+  const pageCount = Math.max(1, Math.ceil(total / Math.max(1, pageSize)))
+  const currentPage = clamp(page, 1, pageCount)
+  const sizeOptions = sortBy(uniq([...pageSizes, pageSize]))
   const visiblePages = getVisiblePages(currentPage, pageCount)
 
   const changePage = (nextPage: number) => {
@@ -48,7 +50,7 @@ export const Pagination: FC<PaginationProps> = (props) => {
     }
   }
 
-  const handleJump = (event: FormEvent<HTMLFormElement>) => {
+  const handleJump = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const target = Number(new FormData(form).get("page"))
@@ -74,7 +76,7 @@ export const Pagination: FC<PaginationProps> = (props) => {
             <SelectValue />
           </SelectTrigger>
           <SelectContent position="popper" align="start">
-            {pageSizes.map((size) => (
+            {sizeOptions.map((size) => (
               <SelectItem key={size} value={String(size)}>
                 {size} 条 / 页
               </SelectItem>

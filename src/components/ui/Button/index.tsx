@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn"
 import { Slot } from "radix-ui"
 import { Spin } from "../Spin"
 
-export const buttonVariants = cva(
+const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
@@ -36,16 +36,32 @@ export const buttonVariants = cva(
   },
 )
 
-export interface ButtonProps extends ComponentProps<"button"> {
+interface ButtonAppearanceProps extends Omit<ComponentProps<"button">, "disabled"> {
   /** 按钮外观。 */
   variant?: VariantProps<typeof buttonVariants>["variant"]
   /** 按钮尺寸。 */
   size?: VariantProps<typeof buttonVariants>["size"]
-  /** 使用子元素作为按钮根节点。 */
-  asChild?: boolean
-  /** 是否显示加载指示并暂停点击。 */
-  loading?: boolean
 }
+
+export type ButtonProps = ButtonAppearanceProps &
+  (
+    | {
+        /** 使用原生按钮。 */
+        asChild?: false
+        /** 是否禁用按钮。 */
+        disabled?: boolean
+        /** 是否显示加载指示并暂停点击。 */
+        loading?: boolean
+      }
+    | {
+        /** 使用子元素作为根节点，其交互状态由子元素管理。 */
+        asChild: true
+        /** 组合模式不提供原生按钮禁用状态。 */
+        disabled?: never
+        /** 组合模式不提供原生按钮加载状态。 */
+        loading?: never
+      }
+  )
 
 export const Button: FC<ButtonProps> = (props) => {
   const {
@@ -55,6 +71,7 @@ export const Button: FC<ButtonProps> = (props) => {
     asChild = false,
     loading = false,
     disabled,
+    type,
     children,
     ...restProps
   } = props
@@ -65,39 +82,19 @@ export const Button: FC<ButtonProps> = (props) => {
     "data-size": size,
     className: cn(buttonVariants({ variant, size, className })),
     ...restProps,
-    disabled: loading || disabled,
-    ...(loading && { "aria-busy": true }),
   }
 
-  if (asChild && loading) {
-    return (
-      <Slot.Root
-        {...buttonProps}
-        aria-disabled
-        tabIndex={-1}
-        onClickCapture={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-        }}
-      >
-        <Spin />
-        <Slot.Slottable>{children}</Slot.Slottable>
-      </Slot.Root>
-    )
-  }
-
-  const Comp = asChild ? Slot.Root : "button"
+  if (asChild) return <Slot.Root {...buttonProps}>{children}</Slot.Root>
 
   return (
-    <Comp {...buttonProps}>
-      {loading ? (
-        <>
-          <Spin />
-          {children}
-        </>
-      ) : (
-        children
-      )}
-    </Comp>
+    <button
+      {...buttonProps}
+      type={type ?? "button"}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+    >
+      {loading && <Spin aria-hidden />}
+      {children}
+    </button>
   )
 }

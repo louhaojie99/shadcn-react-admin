@@ -1,11 +1,10 @@
+import type { MaybeArray } from "@/types"
+
 /** 查询参数支持的基础值。 */
 export type RequestQueryValue = string | number | boolean
 
 /** 请求查询参数。 */
-export type RequestParams = Record<
-  string,
-  RequestQueryValue | readonly RequestQueryValue[] | null | undefined
->
+export type RequestParams = Record<string, MaybeArray<RequestQueryValue> | null | undefined>
 
 /** 通用请求配置。 */
 export interface RequestConfig extends Omit<RequestInit, "body" | "method"> {

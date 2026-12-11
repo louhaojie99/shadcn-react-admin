@@ -1,6 +1,6 @@
 import type { FC, ComponentProps } from "react"
 import { Slot } from "radix-ui"
-import { useFormField } from "@/components/ui/Form/shared"
+import { useFormField } from "../shared"
 
 export type FormControlProps = ComponentProps<typeof Slot.Root>
 

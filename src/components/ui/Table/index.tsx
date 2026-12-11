@@ -31,7 +31,7 @@ export const Table: FC<TableProps> = (props) => {
           "w-full caption-bottom text-sm",
           // 边框画在单元格上，随 sticky 单元格一起绘制；相邻格共享一条分隔线。
           showBorders &&
-            "border-separate border-spacing-0 [&>*>tr>*]:border-b [&>*>tr>*:where(:nth-child(n+3))]:border-l [&>*>tr>:first-child:not(:last-child)]:border-r [&>thead>tr:first-child>*]:border-t [&>tbody:first-child>tr:first-child>*]:border-t",
+            "border-separate border-spacing-0 [&>*>tr>*]:border-b [&>*>tr>*:not(:first-child)]:border-l [&>thead>tr:first-child>*]:border-t [&>tbody:first-child>tr:first-child>*]:border-t",
           className,
         )}
         {...restProps}

@@ -11,7 +11,8 @@ import type { TaskAction } from "./types"
 const emptyRows: readonly ExampleTask[] = []
 
 export const Example = () => {
-  const { params, result, total, search, reset, changePage, changePageSize, reload } = useTaskList()
+  const { params, requestId, result, total, search, reset, changePage, changePageSize, reload } =
+    useTaskList()
   const [action, setAction] = useState<TaskAction>()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const dialogTriggerRef = useRef<HTMLButtonElement>(null)
@@ -44,6 +45,7 @@ export const Example = () => {
 
       <section aria-label="任务查询结果" className="min-w-0 rounded-lg border bg-background">
         <TaskTable
+          requestId={requestId}
           rows={rows}
           loading={loading}
           failed={failed}

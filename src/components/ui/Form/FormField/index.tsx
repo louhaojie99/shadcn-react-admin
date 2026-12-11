@@ -1,5 +1,5 @@
 import { type FieldValues, type FieldPath, type ControllerProps, Controller } from "react-hook-form"
-import { FormFieldContext } from "@/components/ui/Form/shared"
+import { FormFieldContext } from "../shared"
 
 export type FormFieldProps<
   TFieldValues extends FieldValues = FieldValues,

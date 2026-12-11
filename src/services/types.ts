@@ -25,6 +25,9 @@ export interface UserInfo {
 /** 示例任务状态。 */
 export type ExampleTaskStatus = "pending" | "in-progress" | "completed"
 
+/** 示例任务优先级。 */
+export type ExampleTaskPriority = "高" | "中" | "低"
+
 /** 示例任务列表查询参数。 */
 export interface ExampleTaskListParams {
   /** 任务名称或编号关键词。 */
@@ -35,8 +38,8 @@ export interface ExampleTaskListParams {
   project: string
   /** 负责人关键词。 */
   assignee: string
-  /** 优先级，空字符串表示全部。 */
-  priority: string
+  /** 优先级，all 表示全部。 */
+  priority: ExampleTaskPriority | "all"
   /** 负责团队关键词。 */
   team: string
   /** 任务来源关键词。 */
@@ -66,7 +69,7 @@ export interface ExampleTask {
   /** 任务状态。 */
   status: ExampleTaskStatus
   /** 处理优先级。 */
-  priority: string
+  priority: ExampleTaskPriority
   /** 负责处理的团队名称。 */
   team: string
   /** 任务来源。 */

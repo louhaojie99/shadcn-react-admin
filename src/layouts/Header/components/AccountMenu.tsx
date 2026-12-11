@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type FC } from "react"
 import { Form } from "react-router"
 import { ChevronDown, LogOut, Palette } from "lucide-react"
 import { Button, Popover, PopoverContent, PopoverTrigger } from "@/components/ui"
-import { useLocalStorageState } from "@/hooks/ahooks"
+import { useLocalStorageState } from "ahooks"
 import { useUserStore } from "@/stores/userStore"
 import {
   componentPalettes,

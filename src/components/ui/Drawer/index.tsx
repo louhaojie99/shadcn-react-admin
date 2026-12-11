@@ -18,7 +18,7 @@ export interface DrawerProps extends ComponentProps<typeof Dialog.Root> {
   /** 是否允许调整宽度，默认关闭。 */
   resizable?: boolean
   /** 可拖拽抽屉的最大宽度（像素），受视口宽度限制，未设置时为视口宽度的 90%。 */
-  resizeMaxWidth?: number
+  maxWidth?: number
   /** 抽屉内容区域的样式类名。 */
   className?: string
   /** 标题栏的样式类名。 */
@@ -36,7 +36,7 @@ export const Drawer: FC<DrawerProps> = (props) => {
     trigger,
     side = "right",
     resizable = false,
-    resizeMaxWidth,
+    maxWidth,
     className,
     headerClassName,
     paneClassName,
@@ -45,8 +45,8 @@ export const Drawer: FC<DrawerProps> = (props) => {
     ...restProps
   } = props
   const paneId = useId()
-  const { contentRef, width, handleProps } = useDrawerResize(side, resizeMaxWidth)
-  const maxWidth = resizeMaxWidth === undefined ? "90vw" : `min(${resizeMaxWidth}px, 100vw)`
+  const { contentRef, width, handleProps } = useDrawerResize(side, maxWidth)
+  const maxWidthStyle = maxWidth === undefined ? "90vw" : `min(${maxWidth}px, 100vw)`
   const content = (
     <>
       <div className={cn("flex items-center justify-between gap-4", headerClassName)}>
@@ -78,7 +78,11 @@ export const Drawer: FC<DrawerProps> = (props) => {
           ref={resizable ? contentRef : undefined}
           style={
             resizable
-              ? { width, minWidth: `min(${drawerMinWidth}px, ${maxWidth})`, maxWidth }
+              ? {
+                  width,
+                  minWidth: `min(${drawerMinWidth}px, ${maxWidthStyle})`,
+                  maxWidth: maxWidthStyle,
+                }
               : undefined
           }
           className={cn(

@@ -1,8 +1,8 @@
 import type { FC, ComponentProps } from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/cn"
-import { SelectScrollUpButton } from "@/components/ui/Select/SelectScrollUpButton"
-import { SelectScrollDownButton } from "@/components/ui/Select/SelectScrollDownButton"
+import { SelectScrollUpButton } from "../SelectScrollUpButton"
+import { SelectScrollDownButton } from "../SelectScrollDownButton"
 
 export type SelectContentProps = ComponentProps<typeof SelectPrimitive.Content>
 

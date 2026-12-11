@@ -3,9 +3,9 @@ import type { KeyboardEvent, ReactNode } from "react"
 import { Check, ChevronDown, Search, X } from "lucide-react"
 import { Button, Input, Popover, PopoverContent, PopoverTrigger, Spin } from "@/components/ui"
 import { cn } from "@/utils/cn"
-import type { SearchSelectOption, SearchSelectValue, SelectTriggerProps } from "./types"
+import type { SearchSelectOption, SearchSelectValue, SearchSelectTriggerProps } from "./types"
 
-export interface SelectPopupProps<T extends SearchSelectValue> extends SelectTriggerProps {
+export interface SelectPopupProps<T extends SearchSelectValue> extends SearchSelectTriggerProps {
   /** 用于选中值回显的完整选项。 */
   options: ReadonlyArray<SearchSelectOption<T>>
   /** 当前可见分类的选项，默认使用完整选项。 */
@@ -31,7 +31,6 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
     placeholder = "请选择",
     searchPlaceholder = "搜索选项",
     emptyText = "暂无匹配选项",
-    showSearch = true,
     allowClear = false,
     loading = false,
     disabled = false,
@@ -57,9 +56,11 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
     enabledOptions.find((option) => option.value === activeValue) ??
     enabledOptions.find((option) => selectedValues.includes(option.value)) ??
     enabledOptions[0]
-  const selectedLabels = selectedValues.map(
-    (value) => options.find((option) => option.value === value)?.label ?? String(value),
-  )
+  const labelsByValue = new Map(options.map(({ value, label }) => [value, label]))
+  const selection = selectedValues.map((value) => ({
+    value,
+    label: labelsByValue.get(value) ?? String(value),
+  }))
   const canClear = allowClear && selectedValues.length > 0 && !disabled
   const getOptionId = (value: T) => `${listId}-${typeof value}-${encodeURIComponent(value)}`
 
@@ -86,7 +87,7 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.nativeEvent.isComposing) return
 
-    if (event.key === "Enter" || (!showSearch && event.key === " ")) {
+    if (event.key === "Enter") {
       event.preventDefault()
       if (activeOption) handleSelect(activeOption)
       return
@@ -133,14 +134,14 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
               className={cn(
                 "min-w-0 flex-1",
                 canClear && "mr-6",
-                !selectedLabels.length && "text-muted-foreground",
+                !selection.length && "text-muted-foreground",
               )}
             >
-              {multiple && selectedLabels.length ? (
+              {multiple && selection.length ? (
                 <span className="flex flex-wrap gap-1">
-                  {selectedLabels.map((label, index) => (
+                  {selection.map(({ value, label }) => (
                     <span
-                      key={getOptionId(selectedValues[index])}
+                      key={getOptionId(value)}
                       className="max-w-full truncate rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-foreground"
                     >
                       {label}
@@ -148,7 +149,7 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
                   ))}
                 </span>
               ) : (
-                <span className="block truncate">{selectedLabels[0] ?? placeholder}</span>
+                <span className="block truncate">{selection[0]?.label ?? placeholder}</span>
               )}
             </span>
             <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
@@ -162,35 +163,32 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
           className="flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) max-w-(--radix-popover-content-available-width) flex-col gap-0 overflow-hidden p-0"
           onOpenAutoFocus={(event) => {
             event.preventDefault()
-            if (showSearch) searchRef.current?.focus()
-            else listRef.current?.focus()
+            searchRef.current?.focus()
           }}
         >
           {header}
-          {showSearch && (
-            <div className="flex shrink-0 items-center gap-2 border-b px-3 text-muted-foreground focus-within:bg-muted/50">
-              <Search className="size-4 shrink-0" aria-hidden />
-              <Input
-                ref={searchRef}
-                role="combobox"
-                aria-label={searchPlaceholder}
-                aria-autocomplete="list"
-                aria-expanded={true}
-                aria-controls={listId}
-                aria-activedescendant={activeOption ? getOptionId(activeOption.value) : undefined}
-                autoComplete="off"
-                placeholder={searchPlaceholder}
-                value={query}
-                className="h-10 rounded-none border-0 px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
-                onChange={(event) => {
-                  setQuery(event.target.value)
-                  setActiveValue(undefined)
-                  if (listRef.current) listRef.current.scrollTop = 0
-                }}
-                onKeyDown={handleKeyDown}
-              />
-            </div>
-          )}
+          <div className="flex shrink-0 items-center gap-2 border-b px-3 text-muted-foreground focus-within:bg-muted/50">
+            <Search className="size-4 shrink-0" aria-hidden />
+            <Input
+              ref={searchRef}
+              role="combobox"
+              aria-label={searchPlaceholder}
+              aria-autocomplete="list"
+              aria-expanded={true}
+              aria-controls={listId}
+              aria-activedescendant={activeOption ? getOptionId(activeOption.value) : undefined}
+              autoComplete="off"
+              placeholder={searchPlaceholder}
+              value={query}
+              className="h-10 rounded-none border-0 px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+              onChange={(event) => {
+                setQuery(event.target.value)
+                setActiveValue(undefined)
+                if (listRef.current) listRef.current.scrollTop = 0
+              }}
+              onKeyDown={handleKeyDown}
+            />
+          </div>
           <div
             ref={listRef}
             id={listId}
@@ -198,21 +196,9 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
             aria-label="选项列表"
             aria-multiselectable={multiple || undefined}
             aria-busy={loading}
-            aria-activedescendant={
-              !showSearch && activeOption ? getOptionId(activeOption.value) : undefined
-            }
-            tabIndex={showSearch ? -1 : 0}
+            tabIndex={-1}
             className="max-h-64 min-h-0 overflow-y-auto p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
-            onKeyDown={handleKeyDown}
           >
-            {loading && (
-              <div
-                role="status"
-                className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground"
-              >
-                <Spin /> 正在加载
-              </div>
-            )}
             {filteredOptions.map((option) => {
               const selected = selectedValues.includes(option.value)
               const active = activeOption?.value === option.value
@@ -240,12 +226,20 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
                 </div>
               )
             })}
-            {!loading && !filteredOptions.length && (
-              <p role="status" className="py-4 text-center text-sm text-muted-foreground">
-                {emptyText}
-              </p>
-            )}
           </div>
+          {loading && (
+            <div
+              role="status"
+              className="flex items-center justify-center gap-2 py-3 text-sm text-muted-foreground"
+            >
+              <Spin aria-hidden /> 正在加载
+            </div>
+          )}
+          {!loading && !filteredOptions.length && (
+            <p role="status" className="py-4 text-center text-sm text-muted-foreground">
+              {emptyText}
+            </p>
+          )}
         </PopoverContent>
       </Popover>
       {canClear && (

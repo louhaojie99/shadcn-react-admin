@@ -13,7 +13,7 @@ export const defaultTaskFilters: TaskFilters = {
   status: "all",
   project: "",
   assignee: "",
-  priority: "",
+  priority: "all",
   team: "",
   source: "",
   createdDate: "",
@@ -27,7 +27,6 @@ export const normalizeTaskFilters = (filters: TaskFilters): TaskFilters => ({
   keyword: filters.keyword.trim(),
   project: filters.project.trim(),
   assignee: filters.assignee.trim(),
-  priority: filters.priority.trim(),
   team: filters.team.trim(),
   source: filters.source.trim(),
 })

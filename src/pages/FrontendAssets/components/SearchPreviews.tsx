@@ -4,6 +4,7 @@ import { SearchSelect } from "@/components/SearchSelect"
 import { TabsSelect } from "@/components/TabsSelect"
 import {
   DatePicker,
+  FormControl,
   Input,
   Select,
   SelectContent,
@@ -23,25 +24,25 @@ const statuses = [
 
 const categories = [
   {
-    tabKey: "collaboration",
-    tabLabel: "办公协作",
-    tabOptions: [
+    key: "collaboration",
+    label: "办公协作",
+    options: [
       { label: "文档管理", value: "documents" },
       { label: "任务协作", value: "tasks" },
       { label: "消息中心", value: "messages" },
     ],
   },
   {
-    tabKey: "operations",
-    tabLabel: "运营管理",
-    tabOptions: [
+    key: "operations",
+    label: "运营管理",
+    options: [
       { label: "数据看板", value: "dashboard" },
       { label: "内容管理", value: "content" },
     ],
   },
 ]
 
-const projects = categories.flatMap((category) => category.tabOptions)
+const projects = categories.flatMap((category) => category.options)
 const projectFilters = [{ label: "全部项目", value: "all" }, ...projects]
 
 type SearchValues = {
@@ -72,7 +73,7 @@ export const SearchPreviews = () => {
     <>
       <PreviewCard
         title="SearchForm"
-        description="配置式查询表单，支持不同列宽、展开收起、查询与重置。"
+        description="配置式查询表单，支持自适应列、展开收起、查询与重置。"
         path="src/components/SearchForm"
         fullWidth
       >
@@ -84,11 +85,18 @@ export const SearchPreviews = () => {
               {
                 name: "project",
                 label: "所属项目",
-                children: (
-                  <Select>
-                    <SelectTrigger>
-                      <SelectValue placeholder="请选择项目" />
-                    </SelectTrigger>
+                render: (field, disabled) => (
+                  <Select
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    disabled={disabled}
+                  >
+                    <FormControl>
+                      <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
+                        <SelectValue placeholder="请选择项目" />
+                      </SelectTrigger>
+                    </FormControl>
                     <SelectContent position="popper" align="start">
                       {projectFilters.map((project) => (
                         <SelectItem key={project.value} value={project.value}>
@@ -102,11 +110,18 @@ export const SearchPreviews = () => {
               {
                 name: "status",
                 label: "任务状态",
-                children: (
-                  <Select>
-                    <SelectTrigger>
-                      <SelectValue placeholder="请选择状态" />
-                    </SelectTrigger>
+                render: (field, disabled) => (
+                  <Select
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    disabled={disabled}
+                  >
+                    <FormControl>
+                      <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
+                        <SelectValue placeholder="请选择状态" />
+                      </SelectTrigger>
+                    </FormControl>
                     <SelectContent position="popper" align="start">
                       {statuses.map((status) => (
                         <SelectItem key={status.value} value={status.value}>
@@ -120,17 +135,29 @@ export const SearchPreviews = () => {
               {
                 name: "keyword",
                 label: "任务名称",
-                children: <Input placeholder="请输入任务名称" />,
+                render: (field) => (
+                  <FormControl>
+                    <Input {...field} placeholder="请输入任务名称" />
+                  </FormControl>
+                ),
               },
               {
                 name: "code",
                 label: "任务编号",
-                children: <Input placeholder="请输入任务编号" />,
+                render: (field) => (
+                  <FormControl>
+                    <Input {...field} placeholder="请输入任务编号" />
+                  </FormControl>
+                ),
               },
               {
                 name: "dueDate",
                 label: "截止日期",
-                children: <DatePicker />,
+                render: ({ onChange, ...field }, disabled) => (
+                  <FormControl>
+                    <DatePicker {...field} onValueChange={onChange} disabled={disabled} />
+                  </FormControl>
+                ),
               },
             ]}
             onSearch={async (values) => {
@@ -178,16 +205,16 @@ export const SearchPreviews = () => {
         <div className="grid w-full gap-4">
           <TabsSelect
             aria-label="按分类选择项目"
-            options={categories}
+            groups={categories}
             placeholder="按分类选择项目"
             allowClear
           />
           <TabsSelect
             aria-label="按分类选择多个项目"
-            options={categories}
+            groups={categories}
             mode="multiple"
             placeholder="按分类选择多个项目"
-            defaultValue={{ activeTab: "all", selectValue: ["tasks", "dashboard"] }}
+            defaultValue={["tasks", "dashboard"]}
             allowClear
           />
         </div>

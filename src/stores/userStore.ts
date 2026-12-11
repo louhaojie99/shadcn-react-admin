@@ -1,5 +1,4 @@
 import { create } from "zustand"
-import { demoUserInfo } from "@/services/auth"
 import type { UserInfo } from "@/services/types"
 import { jsonParse } from "@/utils/json"
 
@@ -17,14 +16,10 @@ export interface UserStore {
   clearSession: () => void
 }
 
-/** 读取并校验已保存的用户信息，兼容旧版演示登录标记。 */
+/** 读取并校验已保存的用户信息。 */
 const readStoredUser = (storage: Storage): UserInfo | null => {
   const value = storage.getItem(SESSION_KEY)
-  if (value === "signed-in") {
-    return { ...demoUserInfo }
-  }
-
-  const userInfo = jsonParse<unknown>(value, null)
+  const userInfo = jsonParse(value)
   if (
     typeof userInfo !== "object" ||
     userInfo === null ||
@@ -44,13 +39,7 @@ const readSession = (): UserInfo | null => {
   return readStoredUser(sessionStorage) ?? readStoredUser(localStorage)
 }
 
-/**
- * 【公共全局状态模版】
- * 同类 store 可参考此写法，定义状态与操作的 TS 类型，使用 create<Store>() 创建并导出 useXxxStore。
- * 在操作中使用 set 统一更新状态，组件使用 selector 按需订阅，例如 useUserStore((state) => state.userInfo)。
- * 路由等非 React 组件代码可通过 useUserStore.getState() 读取状态或调用操作。
- * 登录态通过 userInfo !== null 派生，刷新恢复及会话清理由 store 统一管理。
- */
+/** 管理登录用户及浏览器会话。 */
 export const useUserStore = create<UserStore>()((set) => ({
   userInfo: null,
 

@@ -37,7 +37,7 @@ export const ThemeSettingsDrawer: FC<ThemeSettingsDrawerProps> = (props) => {
       open={open}
       title="主题配置"
       resizable
-      resizeMaxWidth={960}
+      maxWidth={960}
       className="w-2xl gap-0 p-0"
       paneClassName="@container overflow-clip"
       headerClassName="shrink-0 px-4 pt-4 pb-2 @lg:px-6 @lg:pt-5"

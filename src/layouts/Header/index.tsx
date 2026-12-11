@@ -17,7 +17,7 @@ export const Header: FC<HeaderProps> = (props) => {
   const [navigationOpen, setNavigationOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center border-b bg-sidebar px-4 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center border-b bg-sidebar px-4 sm:px-6">
       <div className="mr-3 lg:hidden">
         <Drawer
           open={navigationOpen}

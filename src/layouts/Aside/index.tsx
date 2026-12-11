@@ -1,6 +1,6 @@
 import type { FC } from "react"
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react"
-import { Button } from "@/components/ui"
+import { ChevronsLeft } from "lucide-react"
+import { Button, Tooltip } from "@/components/ui"
 import { cn } from "@/utils/cn"
 import { Brand } from "../Brand"
 import { Navigation } from "../Navigation"
@@ -14,41 +14,48 @@ export type AsideProps = {
 
 export const Aside: FC<AsideProps> = (props) => {
   const { collapsed, onCollapsedChange } = props
+  const toggleLabel = collapsed ? "展开侧边栏" : "收起侧边栏"
 
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-200 lg:flex",
-        collapsed ? "w-20" : "w-58",
+        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-sidebar-border bg-sidebar motion-safe:transition-[width] motion-safe:duration-200 lg:flex",
+        collapsed ? "w-18" : "w-54",
       )}
       aria-label="侧边导航"
     >
       <div
         className={cn(
-          "relative flex h-16 shrink-0 items-center px-4",
-          collapsed ? "justify-center" : "gap-3",
+          "flex h-14 shrink-0 items-center pr-3 motion-safe:transition-[padding] motion-safe:duration-200",
+          collapsed ? "pl-5" : "pl-3",
         )}
       >
-        <div className={cn("min-w-0", !collapsed && "flex-1")}>
-          <Brand compact={collapsed} />
-        </div>
+        <Brand compact={collapsed} />
+      </div>
+      <Tooltip content={toggleLabel} side="right" sideOffset={10}>
         <Button
           type="button"
           variant="ghost"
           size="icon-sm"
-          className={cn(
-            "shrink-0",
-            collapsed &&
-              "absolute top-4 -right-4 border border-sidebar-border bg-sidebar shadow-sm",
-          )}
-          aria-label={collapsed ? "展开侧边栏" : "收起侧边栏"}
+          className="group absolute top-19 -right-px z-10 h-10 w-6 translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent text-sidebar-accent-foreground hover:bg-transparent hover:text-primary-emphasis"
+          aria-label={toggleLabel}
           aria-expanded={!collapsed}
+          aria-controls="desktop-sidebar-navigation"
           onClick={() => onCollapsedChange(!collapsed)}
         >
-          {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+          <span className="flex h-9 w-4.5 items-center justify-center rounded-full bg-sidebar-accent transition-colors group-hover:bg-sidebar-accent-hover group-active:bg-secondary-hover">
+            <ChevronsLeft
+              className={cn(
+                "size-4 motion-safe:transition-transform motion-safe:duration-200",
+                collapsed && "rotate-180",
+              )}
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </span>
         </Button>
-      </div>
-      <div className="flex-1 px-3 py-4">
+      </Tooltip>
+      <div id="desktop-sidebar-navigation" className="flex-1 px-3 py-4">
         <Navigation collapsed={collapsed} />
       </div>
     </aside>

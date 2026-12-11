@@ -2,6 +2,7 @@ import type {
   ExampleTask,
   ExampleTaskListParams,
   ExampleTaskListResponse,
+  ExampleTaskPriority,
   ExampleTaskStatus,
   ExampleTaskUpdateData,
 } from "@/services/types"
@@ -15,7 +16,7 @@ const projects = [
 ]
 const assignees = ["林晓", "周宁", "许清", "陈悦"]
 const statuses: ExampleTaskStatus[] = ["in-progress", "pending", "completed"]
-const priorities = ["高", "中", "低"]
+const priorities: readonly ExampleTaskPriority[] = ["高", "中", "低"]
 const teams = ["运营组", "履约组", "内容组", "数据组"]
 const sources = ["例行巡检", "业务提报", "数据监控"]
 
@@ -66,7 +67,7 @@ const getTaskList = (params: ExampleTaskListParams): ExampleTaskListResponse => 
       (status === "all" || task.status === status) &&
       task.project.includes(project) &&
       task.assignee.includes(assignee) &&
-      (!priority || task.priority === priority) &&
+      (priority === "all" || task.priority === priority) &&
       task.team.includes(team) &&
       task.source.includes(source) &&
       (!createdDate || task.createdDate === createdDate) &&
@@ -116,13 +117,14 @@ export const mockExampleTaskRequest: typeof fetch = async (input, init) => {
 
   if (request.method === "GET" && !id) {
     const status = searchParams.get("status")
+    const priority = priorities.find((value) => value === searchParams.get("priority"))
     return Response.json(
       getTaskList({
         keyword: searchParams.get("keyword") ?? "",
         status: isTaskStatus(status) ? status : "all",
         project: searchParams.get("project") ?? "",
         assignee: searchParams.get("assignee") ?? "",
-        priority: searchParams.get("priority") ?? "",
+        priority: priority ?? "all",
         team: searchParams.get("team") ?? "",
         source: searchParams.get("source") ?? "",
         createdDate: searchParams.get("createdDate") ?? "",

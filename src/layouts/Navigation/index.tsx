@@ -2,7 +2,12 @@ import type { FC } from "react"
 import { ClipboardList, LayoutGrid } from "lucide-react"
 import { NavLink } from "react-router"
 import { Tooltip } from "@/components/ui/Tooltip"
-import { cn } from "@/utils/cn"
+
+const linkClassName =
+  "flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:hover:bg-sidebar-accent-hover aria-[current=page]:hover:text-sidebar-accent-foreground"
+
+const labelClassName =
+  "min-w-0 truncate lg:motion-safe:transition-opacity lg:motion-safe:delay-100 lg:motion-safe:duration-100 lg:motion-safe:starting:opacity-0"
 
 export type NavigationProps = {
   /** 是否以收起状态显示导航。 */
@@ -13,10 +18,6 @@ export type NavigationProps = {
 
 export const Navigation: FC<NavigationProps> = (props) => {
   const { collapsed = false, onNavigate } = props
-  const linkClassName = cn(
-    "flex min-h-11 items-center rounded-lg text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:hover:bg-sidebar-accent-hover aria-[current=page]:hover:text-sidebar-accent-foreground",
-    collapsed ? "size-11 self-center justify-center" : "w-full gap-2.5 px-3",
-  )
 
   return (
     <nav className="flex w-full flex-col gap-1.5" aria-label="主导航">
@@ -28,7 +29,7 @@ export const Navigation: FC<NavigationProps> = (props) => {
           onClick={onNavigate}
         >
           <LayoutGrid className="size-4.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          {!collapsed && <span>组件预览</span>}
+          {!collapsed && <span className={labelClassName}>组件预览</span>}
         </NavLink>
       </Tooltip>
       <Tooltip enabled={collapsed} content="任务列表" side="right" sideOffset={24}>
@@ -39,7 +40,7 @@ export const Navigation: FC<NavigationProps> = (props) => {
           onClick={onNavigate}
         >
           <ClipboardList className="size-4.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          {!collapsed && <span>任务列表</span>}
+          {!collapsed && <span className={labelClassName}>任务列表</span>}
         </NavLink>
       </Tooltip>
     </nav>

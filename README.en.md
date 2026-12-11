@@ -28,7 +28,7 @@ pnpm install
 pnpm dev
 ```
 
-The development server runs at `http://localhost:5173` by default.
+The development server runs at `http://localhost:10001` by default.
 
 Use `admin` as both the demo username and password.
 
@@ -58,12 +58,13 @@ pnpm format:check # Check formatting
 │   │   ├── icons/        # SVG and other icon assets
 │   │   ├── images/       # Image assets
 │   │   └── videos/       # Video assets
-│   ├── components/       # Business components shared across pages
+│   ├── components/       # Business and composite components shared across pages
 │   │   └── ui/           # Business-agnostic base UI components
 │   ├── constants/        # Global constants
 │   ├── hocs/             # Higher-order components
 │   ├── hooks/            # Shared React hooks
 │   ├── layouts/          # Admin page shell, header and navigation
+│   ├── mocks/            # Demo API data
 │   ├── pages/            # Pages and page-specific modules
 │   ├── router/           # Routing modules
 │   │   ├── routes/       # Route loaders and actions
@@ -71,7 +72,7 @@ pnpm format:check # Check formatting
 │   ├── services/         # API types and request functions
 │   │   ├── auth.ts       # Demo authentication service
 │   │   └── types.ts      # Shared API type definitions
-│   ├── stores/           # Reserved for global state stores
+│   ├── stores/           # Global state organized by domain
 │   ├── styles/           # Global styles
 │   │   ├── base.css      # Base styles
 │   │   ├── index.css     # Tailwind CSS entry point
@@ -88,7 +89,6 @@ pnpm format:check # Check formatting
 │   └── main.tsx          # Application entry point
 ├── .env.example          # Example environment variables
 ├── AGENTS.md             # Coding guidelines
-├── DESIGN.md             # UI and design guidelines
 ├── commitlint.config.ts  # Commitlint configuration
 ├── components.json       # shadcn/ui configuration
 ├── index.html            # HTML entry point
@@ -107,4 +107,3 @@ pnpm format:check # Check formatting
 
 - [Development guide](./docs/development.en.md): AI coding prompts for admin dashboards and web products.
 - [AGENTS.md](./AGENTS.md): coding and development guidelines.
-- [DESIGN.md](./DESIGN.md): UI and design guidelines.

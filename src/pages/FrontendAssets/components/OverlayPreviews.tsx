@@ -2,6 +2,7 @@ import {
   Button,
   Drawer,
   Modal,
+  ModalClose,
   ModalContent,
   ModalDescription,
   ModalFooter,
@@ -28,6 +29,7 @@ import {
   showMessage,
   showNotification,
 } from "@/components/ui"
+import { sleep } from "@/utils/sleep"
 import { PreviewCard } from "./PreviewCard"
 
 export const OverlayPreviews = () => {
@@ -92,7 +94,13 @@ export const OverlayPreviews = () => {
         description="在执行操作前提供二次确认。"
         path="src/components/ui/Popconfirm"
       >
-        <Popconfirm title="确认移除这个组件吗？" onConfirm={() => undefined}>
+        <Popconfirm
+          title="确认移除这个组件吗？"
+          onConfirm={async () => {
+            await sleep(600)
+            showMessage("操作已确认")
+          }}
+        >
           <Button variant="outline">操作确认</Button>
         </Popconfirm>
       </PreviewCard>
@@ -112,8 +120,13 @@ export const OverlayPreviews = () => {
               <ModalDescription>这里展示 Modal 组件族的完整组合效果。</ModalDescription>
             </ModalHeader>
             <div className="rounded-md bg-muted p-4 text-sm">弹窗主体内容区域</div>
-            <ModalFooter showCloseButton>
-              <Button>保存配置</Button>
+            <ModalFooter>
+              <ModalClose asChild>
+                <Button variant="outline">关闭</Button>
+              </ModalClose>
+              <ModalClose asChild>
+                <Button>保存配置</Button>
+              </ModalClose>
             </ModalFooter>
           </ModalContent>
         </Modal>
