@@ -19,10 +19,10 @@ const fetchResponse = async (
   config: RequestConfig = {},
   data?: unknown,
 ): Promise<Response> => {
-  const { headers: initialHeaders, params, ...init } = config
+  const { headers: initialHeaders, params, transport = fetch, ...init } = config
   const headers = new Headers(initialHeaders)
   const body = createBody(data, headers)
-  const response = await fetch(appendParams(joinBaseUrl(url), params), {
+  const response = await transport(appendParams(joinBaseUrl(url), params), {
     ...init,
     body,
     headers,

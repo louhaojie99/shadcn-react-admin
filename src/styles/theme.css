@@ -16,6 +16,11 @@
   --color-accent-foreground: #1d4ed8;
   --color-muted: #f8fafc;
   --color-muted-foreground: #5b6475;
+  --color-sidebar: #f8f9fb;
+  --color-sidebar-border: #d2dce9;
+  --color-sidebar-accent: #e0eafc;
+  --color-sidebar-accent-foreground: var(--color-secondary-foreground);
+  --color-sidebar-accent-hover: color-mix(in srgb, var(--color-sidebar-accent) 98%, black);
   --color-border: #dce3ec;
   --color-input: #c1cad7;
   --color-success: #166534;

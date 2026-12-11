@@ -80,29 +80,51 @@ const getForeground = (background: string, preferred: string) => {
 }
 
 /** 将悬停颜色向远离文字亮度的方向调整，维持文字对比度。 */
-const getHoverColor = (background: string, foreground: string) => {
+const getHoverColor = (background: string, foreground: string, backgroundWeight = 90) => {
   const mix = getLuminance(foreground) > getLuminance(background) ? black : white
-  return `color-mix(in srgb, ${background} 90%, ${mix})`
+  return `color-mix(in srgb, ${background} ${backgroundWeight}%, ${mix})`
+}
+
+/** 将少量选中项文字色混入次要底色，增加侧边导航的选中辨识度。 */
+const getSidebarAccent = (background: string, foreground: string) => {
+  const channels = [1, 3, 5].map((offset) => {
+    const base = Number.parseInt(background.slice(offset, offset + 2), 16)
+    const tint = Number.parseInt(foreground.slice(offset, offset + 2), 16)
+    return Math.round(base * 0.93 + tint * 0.07)
+      .toString(16)
+      .padStart(2, "0")
+  })
+  return `#${channels.join("")}`
 }
 
 /** 根据配色生成现有组件使用的颜色变量。 */
 export const getComponentThemeVariables = (palette: ComponentPalette) => {
   const { primary, secondary, accent } = palette
+  const isDefault = isSameComponentPalette(palette, defaultComponentPalette)
   const primaryForeground = getForeground(primary, white)
   const primaryEmphasis = getForeground("#F8FAFC", primary)
   const subtleEmphasis = primary === defaultComponentPalette.primary ? "#1D4ED8" : primaryEmphasis
   const secondaryForeground = getForeground(secondary, subtleEmphasis)
+  const sidebarAccent = getSidebarAccent(secondary, secondaryForeground)
+  const sidebarAccentForeground = getForeground(sidebarAccent, secondaryForeground)
 
   return {
     "--color-primary": primary,
     "--color-primary-foreground": primaryForeground,
     "--color-primary-emphasis": primaryEmphasis,
-    "--color-primary-hover": getHoverColor(primary, primaryForeground),
+    "--color-primary-hover": isDefault
+      ? `color-mix(in oklab, ${primary} 90%, transparent)`
+      : getHoverColor(primary, primaryForeground),
     "--color-secondary": secondary,
     "--color-secondary-foreground": secondaryForeground,
-    "--color-secondary-hover": getHoverColor(secondary, secondaryForeground),
+    "--color-secondary-hover": isDefault
+      ? `color-mix(in oklab, ${secondary} 80%, transparent)`
+      : getHoverColor(secondary, secondaryForeground),
     "--color-accent": accent,
     "--color-accent-foreground": getForeground(accent, subtleEmphasis),
+    "--color-sidebar-accent": sidebarAccent,
+    "--color-sidebar-accent-foreground": sidebarAccentForeground,
+    "--color-sidebar-accent-hover": getHoverColor(sidebarAccent, sidebarAccentForeground, 98),
     "--color-ring": primaryEmphasis,
   }
 }

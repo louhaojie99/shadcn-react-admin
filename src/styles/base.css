@@ -1,6 +1,8 @@
 @layer base {
   * {
     @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-input) transparent;
   }
 
   body {

@@ -14,6 +14,8 @@ export interface TabsProps extends Omit<ComponentProps<typeof Primitive.Root>, "
     content: ReactNode
     /** 是否禁用该标签页。 */
     disabled?: boolean
+    /** 是否保留隐藏面板中的组件状态。 */
+    keepMounted?: boolean
   }>
   /** 标签组的无障碍名称。 */
   label: string
@@ -21,6 +23,8 @@ export interface TabsProps extends Omit<ComponentProps<typeof Primitive.Root>, "
   variant?: "default" | "underline"
   /** 标签栏的样式类名。 */
   listClassName?: string
+  /** 标签面板的样式类名。 */
+  contentClassName?: string
 }
 
 type IndicatorPosition = { offset: number; width: number }
@@ -34,6 +38,7 @@ export const Tabs: FC<TabsProps> = (props) => {
     orientation = "horizontal",
     variant = "default",
     listClassName,
+    contentClassName,
     ...restProps
   } = props
   const underline = variant === "underline" && orientation === "horizontal"
@@ -129,7 +134,12 @@ export const Tabs: FC<TabsProps> = (props) => {
         )}
       </Primitive.List>
       {items.map((item) => (
-        <Primitive.Content key={item.value} value={item.value}>
+        <Primitive.Content
+          key={item.value}
+          value={item.value}
+          forceMount={item.keepMounted ? true : undefined}
+          className={cn(contentClassName, item.keepMounted && "data-[state=inactive]:hidden")}
+        >
           {item.content}
         </Primitive.Content>
       ))}

@@ -18,7 +18,7 @@ export const Aside: FC<AsideProps> = (props) => {
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r bg-[#f8f9fb] transition-[width] duration-200 lg:flex",
+        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-200 lg:flex",
         collapsed ? "w-20" : "w-58",
       )}
       aria-label="侧边导航"
@@ -38,7 +38,8 @@ export const Aside: FC<AsideProps> = (props) => {
           size="icon-sm"
           className={cn(
             "shrink-0",
-            collapsed && "absolute top-4 -right-4 border bg-[#f8f9fb] shadow-sm",
+            collapsed &&
+              "absolute top-4 -right-4 border border-sidebar-border bg-sidebar shadow-sm",
           )}
           aria-label={collapsed ? "展开侧边栏" : "收起侧边栏"}
           aria-expanded={!collapsed}

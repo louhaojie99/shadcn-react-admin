@@ -1,15 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState, type FC } from "react"
 import { Form } from "react-router"
 import { ChevronDown, LogOut, Palette } from "lucide-react"
-import {
-  Button,
-  Modal,
-  ModalContent,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui"
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@/components/ui"
 import { useLocalStorageState } from "@/hooks/ahooks"
+import { useUserStore } from "@/stores/userStore"
 import {
   componentPalettes,
   componentThemeStorageKey,
@@ -19,12 +13,21 @@ import {
   parseComponentPalette,
 } from "../helpers/componentTheme"
 import type { ComponentPalette } from "../helpers/componentTheme"
-import { ComponentThemeForm } from "./ComponentThemeForm"
+import { ThemeSettingsDrawer } from "./ThemeSettingsDrawer"
 
 const accountActionClassName =
   "min-h-10 w-full justify-start px-2 font-normal focus-visible:bg-accent has-[>svg]:px-2"
 
-export const AccountMenu = () => {
+export type AccountMenuProps = {
+  /** 表格默认是否展示边框。 */
+  tableBordered: boolean
+  /** 更新表格的默认边框。 */
+  onTableBorderChange: (bordered: boolean) => void
+}
+
+export const AccountMenu: FC<AccountMenuProps> = (props) => {
+  const { tableBordered, onTableBorderChange } = props
+  const userInfo = useUserStore((state) => state.userInfo)
   const [menuOpen, setMenuOpen] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
   const accountTrigger = useRef<HTMLButtonElement>(null)
@@ -57,6 +60,8 @@ export const AccountMenu = () => {
     setThemeOpen(false)
   }
 
+  if (!userInfo) return null
+
   return (
     <>
       <Popover open={menuOpen} onOpenChange={setMenuOpen}>
@@ -68,12 +73,16 @@ export const AccountMenu = () => {
             className="h-10 rounded-full px-2 sm:px-3"
             aria-label="打开账号菜单"
           >
-            <span className="flex size-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
-              A
+            <span className="flex size-7 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+              {userInfo.username.charAt(0).toUpperCase()}
             </span>
             <span className="hidden text-left sm:block">
-              <span className="block text-[13px] leading-4 font-medium">管理员</span>
-              <span className="block text-xs leading-4 text-muted-foreground">admin</span>
+              <span className="block text-[13px] leading-4 font-medium">
+                {userInfo.displayName}
+              </span>
+              <span className="block text-xs leading-4 text-muted-foreground">
+                {userInfo.username}
+              </span>
             </span>
             <ChevronDown className="size-4 text-muted-foreground" aria-hidden="true" />
           </Button>
@@ -89,8 +98,8 @@ export const AccountMenu = () => {
           }}
         >
           <div className="border-b px-2 py-2.5">
-            <p className="text-sm font-medium">管理员</p>
-            <p className="text-xs text-muted-foreground">admin</p>
+            <p className="text-sm font-medium">{userInfo.displayName}</p>
+            <p className="text-xs text-muted-foreground">{userInfo.username}</p>
           </div>
           <div className="pt-1">
             <Button
@@ -105,7 +114,7 @@ export const AccountMenu = () => {
               }}
             >
               <Palette className="size-4" aria-hidden="true" />
-              组件主题
+              主题配置
               <span className="ml-auto text-xs text-muted-foreground">{paletteName}</span>
             </Button>
             <Form method="post">
@@ -118,17 +127,18 @@ export const AccountMenu = () => {
         </PopoverContent>
       </Popover>
 
-      <Modal open={themeOpen} onOpenChange={setThemeOpen}>
-        <ModalContent
-          className="max-h-[calc(100dvh-2rem)] grid-rows-[minmax(0,1fr)] gap-0 p-0 transition-none motion-reduce:animate-none"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault()
-            accountTrigger.current?.focus()
-          }}
-        >
-          <ComponentThemeForm palette={palette} onApply={applyTheme} />
-        </ModalContent>
-      </Modal>
+      <ThemeSettingsDrawer
+        open={themeOpen}
+        palette={palette}
+        tableBordered={tableBordered}
+        onTableBorderChange={onTableBorderChange}
+        onOpenChange={setThemeOpen}
+        onApply={applyTheme}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          accountTrigger.current?.focus()
+        }}
+      />
     </>
   )
 }

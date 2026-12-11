@@ -11,6 +11,7 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  Pagination,
   Table,
   TableBody,
   TableCaption,
@@ -35,6 +36,7 @@ const componentRows = [
 
 export const DataPreviews = () => {
   const [submittedPhone, setSubmittedPhone] = useState("")
+  const [pagination, setPagination] = useState({ page: 1, pageSize: 10 })
   const form = useForm<PreviewFormValues>({
     defaultValues: { phone: "" },
     mode: "onBlur",
@@ -128,6 +130,21 @@ export const DataPreviews = () => {
             </TableRow>
           </TableFooter>
         </Table>
+      </PreviewCard>
+      <PreviewCard
+        title="Pagination"
+        description="受控分页，支持页码切换、修改每页条数和指定页跳转。"
+        path="src/components/ui/Pagination"
+        fullWidth
+      >
+        <div className="w-full min-w-0">
+          <Pagination
+            {...pagination}
+            total={137}
+            onPageChange={(page) => setPagination((current) => ({ ...current, page }))}
+            onPageSizeChange={(pageSize) => setPagination({ page: 1, pageSize })}
+          />
+        </div>
       </PreviewCard>
     </>
   )

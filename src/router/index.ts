@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router"
 import { RouteErrorBoundary } from "@/components/ErrorBoundary/RouteErrorBoundary"
 import { Layout } from "@/layouts"
+import { Example } from "@/pages/Example"
 import { FrontendAssets } from "@/pages/FrontendAssets"
 import { Login } from "@/pages/Login"
 import { NotFound } from "@/pages/NotFound"
@@ -23,6 +24,10 @@ export const router = createBrowserRouter([
       {
         path: "workspace/components",
         Component: FrontendAssets,
+      },
+      {
+        path: "workspace/example",
+        Component: Example,
       },
     ],
   },

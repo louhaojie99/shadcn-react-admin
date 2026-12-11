@@ -40,6 +40,8 @@ const navigation = [
   { months: 12, label: "下一年", Icon: ChevronsRight },
 ]
 
+const footerButtonClassName = "h-7 px-2.5 hover:bg-foreground/6"
+
 const CalendarPanel: FC<DateCalendarProps> = (props) => {
   const { value, min, max, step = 1, stepBase, onSelect } = props
 
@@ -108,11 +110,11 @@ const CalendarPanel: FC<DateCalendarProps> = (props) => {
             <Button
               key={label}
               type="button"
-              variant="ghost"
+              variant={null}
               size="icon-xs"
               aria-label={label}
               aria-disabled={unavailable}
-              className="size-8 text-muted-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+              className="size-8 text-muted-foreground not-aria-disabled:hover:bg-foreground/6 not-aria-disabled:hover:text-popover-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
               onClick={() => {
                 if (!unavailable) setCalendarDate(nextDate)
               }}
@@ -125,7 +127,7 @@ const CalendarPanel: FC<DateCalendarProps> = (props) => {
 
       <div
         ref={gridRef}
-        className="relative min-h-0 overflow-y-auto overscroll-contain px-2 pt-2 pb-2.5 scroll-pt-8"
+        className="relative min-h-0 overflow-y-auto overscroll-contain px-2 pt-1 pb-1.5 scroll-pt-8"
       >
         <table
           role="grid"
@@ -163,7 +165,7 @@ const CalendarPanel: FC<DateCalendarProps> = (props) => {
                       <Button
                         ref={active ? activeDayRef : undefined}
                         type="button"
-                        variant={selected ? "default" : "ghost"}
+                        variant={null}
                         size="icon"
                         aria-label={date.format("YYYY年M月D日")}
                         aria-current={current ? "date" : undefined}
@@ -171,14 +173,15 @@ const CalendarPanel: FC<DateCalendarProps> = (props) => {
                         data-calendar-active={active || undefined}
                         tabIndex={active ? 0 : -1}
                         className={cn(
-                          "h-9 w-full scroll-my-1 p-0 font-normal tabular-nums",
-                          !inMonth && !selected && "text-muted-foreground/85",
-                          current &&
-                            !selected &&
-                            "bg-accent font-semibold text-accent-foreground ring-1 ring-inset ring-primary/30",
-                          selected && "font-semibold",
-                          !available &&
-                            "cursor-not-allowed opacity-40 hover:bg-transparent hover:text-current",
+                          "h-9 w-full scroll-my-1 p-0 font-normal tabular-nums focus-visible:ring-ring focus-visible:ring-inset",
+                          selected &&
+                            "bg-sidebar-accent font-semibold text-sidebar-accent-foreground",
+                          !selected && available && "hover:bg-foreground/6",
+                          !selected && !inMonth && "text-muted-foreground",
+                          !selected &&
+                            current &&
+                            "relative after:absolute after:inset-x-0 after:bottom-1 after:mx-auto after:size-1 after:rounded-full after:bg-primary-emphasis after:content-['']",
+                          !available && "cursor-not-allowed opacity-40",
                         )}
                         onClick={() => {
                           if (available) onSelect(date)
@@ -206,21 +209,23 @@ const CalendarPanel: FC<DateCalendarProps> = (props) => {
         </table>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-2 border-t bg-muted px-3 py-2">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-t border-border/70 px-2 py-1">
         <Button
           type="button"
-          variant="ghost"
+          variant={null}
           size="sm"
           disabled={!value}
+          className={cn(footerButtonClassName, "text-muted-foreground")}
           onClick={() => onSelect()}
         >
           清除
         </Button>
         <Button
           type="button"
-          variant="secondary"
+          variant={null}
           size="sm"
           disabled={!canSelect(today)}
+          className={cn(footerButtonClassName, "text-primary-emphasis")}
           onClick={() => onSelect(today)}
         >
           今天

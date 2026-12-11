@@ -11,6 +11,8 @@ export type RequestParams = Record<
 export interface RequestConfig extends Omit<RequestInit, "body" | "method"> {
   /** URL 查询参数。 */
   params?: RequestParams
+  /** 用于本地 Mock 等场景的 fetch 实现，默认使用浏览器 fetch。 */
+  transport?: typeof fetch
 }
 
 /** 请求客户端支持的 HTTP 方法。 */
