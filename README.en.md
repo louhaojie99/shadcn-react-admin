@@ -2,7 +2,7 @@
 
 <img src="https://gw.alipayobjects.com/zos/antfincdn/R8sN%24GNdh6/language.svg" width="18"> English | [简体中文](./README.md)
 
-An admin dashboard template built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui.
+A frontend project template built with React, TypeScript, Vite, Tailwind CSS and shadcn/ui. It includes an admin dashboard layout and can also serve as a starting point for other web products.
 
 ## Features
 
@@ -51,6 +51,7 @@ pnpm format:check # Check formatting
 .
 ├── .husky/               # Git hooks
 ├── .vscode/              # Editor settings and recommended extensions
+├── docs/                 # Template usage and development documentation
 ├── src/
 │   ├── assets/           # Global static assets
 │   │   ├── fonts/        # Font files
@@ -104,5 +105,6 @@ pnpm format:check # Check formatting
 
 ## Documentation
 
+- [Development guide](./docs/development.en.md): AI coding prompts for admin dashboards and web products.
 - [AGENTS.md](./AGENTS.md): coding and development guidelines.
 - [DESIGN.md](./DESIGN.md): UI and design guidelines.

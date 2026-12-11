@@ -2,7 +2,7 @@
 
 <img src="https://gw.alipayobjects.com/zos/antfincdn/R8sN%24GNdh6/language.svg" width="18"> [English](./README.en.md) | 简体中文
 
-基于 React、TypeScript、Vite、Tailwind CSS 和 shadcn/ui 的后台管理模板。
+基于 React、TypeScript、Vite、Tailwind CSS 和 shadcn/ui 的前端项目模板，内置管理后台布局，也适用于其他 Web 产品开发。
 
 ## 项目特性
 
@@ -51,6 +51,7 @@ pnpm format:check # 检查文件格式
 .
 ├── .husky/               # Git Hooks
 ├── .vscode/              # 编辑器设置与推荐扩展
+├── docs/                 # 模板使用与开发文档
 ├── src/
 │   ├── assets/           # 全局静态资源
 │   │   ├── fonts/        # 字体文件
@@ -91,7 +92,7 @@ pnpm format:check # 检查文件格式
 ├── commitlint.config.ts  # Commitlint 配置
 ├── components.json       # shadcn/ui 配置
 ├── index.html            # HTML 入口
-├── lint-staged.config.ts  # 暂存文件检查配置
+├── lint-staged.config.ts # 暂存文件检查配置
 ├── oxfmt.config.ts       # Oxfmt 配置
 ├── oxlint.config.ts      # Oxlint 配置
 ├── package.json          # 项目依赖与命令
@@ -104,5 +105,6 @@ pnpm format:check # 检查文件格式
 
 ## 文档索引
 
+- [开发指南](./docs/development.md)：管理后台和 Web 产品的开发提示词。
 - [AGENTS.md](./AGENTS.md)：项目编码与开发规范。
 - [DESIGN.md](./DESIGN.md)：界面与设计规范。
