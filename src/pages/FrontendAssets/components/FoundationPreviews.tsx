@@ -150,7 +150,7 @@ export const FoundationPreviews = () => {
 
       <PreviewCard
         title="DatePicker"
-        description="使用浏览器原生日期选择能力。"
+        description="支持手动输入、日历选取与快捷回填今天。"
         path="src/components/ui/DatePicker"
       >
         <DatePicker className="max-w-64" aria-label="发布日期" defaultValue="2026-12-07" />

@@ -125,8 +125,9 @@ export const OverlayPreviews = () => {
         path="src/components/ui/Drawer"
       >
         <Drawer
+          resizable
           title="组件详情"
-          description="Drawer 适合承载文档、表单或上下文信息。"
+          description="拖动抽屉左侧边缘调整宽度，也可以聚焦手柄后使用方向键。"
           trigger={<Button variant="outline">打开抽屉</Button>}
         >
           <div className="rounded-md border p-4 text-sm text-muted-foreground">
@@ -155,24 +156,28 @@ export const OverlayPreviews = () => {
         <Space wrap>
           <Button
             variant="outline"
+            className="border-success/30 bg-success/5 text-success hover:bg-success/10 hover:text-success focus-visible:border-success focus-visible:ring-success/30"
             onClick={() => showNotification("更新完成", { type: "success" })}
           >
             成功
           </Button>
           <Button
             variant="outline"
+            className="border-info/30 bg-info/5 text-info hover:bg-info/10 hover:text-info focus-visible:border-info focus-visible:ring-info/30"
             onClick={() => showNotification("有新的组件可用", { type: "info" })}
           >
             信息
           </Button>
           <Button
             variant="outline"
+            className="border-warning/30 bg-warning/5 text-warning hover:bg-warning/10 hover:text-warning focus-visible:border-warning focus-visible:ring-warning/30"
             onClick={() => showNotification("部分配置尚未保存", { type: "warning" })}
           >
             警告
           </Button>
           <Button
             variant="outline"
+            className="border-destructive/30 bg-destructive/5 text-destructive hover:bg-destructive/10 hover:text-destructive focus-visible:border-destructive focus-visible:ring-destructive/30"
             onClick={() =>
               showNotification("更新失败", { type: "error", description: "请稍后重试。" })
             }

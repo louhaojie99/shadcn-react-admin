@@ -141,7 +141,7 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
                   {selectedLabels.map((label, index) => (
                     <span
                       key={getOptionId(selectedValues[index])}
-                      className="max-w-full truncate rounded bg-muted px-1.5 py-0.5 text-xs"
+                      className="max-w-full truncate rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-foreground"
                     >
                       {label}
                     </span>
@@ -215,6 +215,7 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
             )}
             {filteredOptions.map((option) => {
               const selected = selectedValues.includes(option.value)
+              const active = activeOption?.value === option.value
               return (
                 <div
                   id={getOptionId(option.value)}
@@ -224,8 +225,8 @@ export const SelectPopup = <T extends SearchSelectValue>(props: SelectPopupProps
                   aria-disabled={option.disabled || undefined}
                   className={cn(
                     "flex min-h-9 cursor-default items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm select-none",
-                    selected && "bg-muted text-primary-emphasis",
-                    activeOption?.value === option.value && "bg-accent text-accent-foreground",
+                    (selected || active) && "bg-accent text-accent-foreground",
+                    selected && active && "ring-1 ring-accent-foreground/30 ring-inset",
                     option.disabled && "cursor-not-allowed opacity-50",
                   )}
                   onPointerMove={() => {

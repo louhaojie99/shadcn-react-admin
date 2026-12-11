@@ -18,6 +18,9 @@
   --color-muted-foreground: #5b6475;
   --color-border: #dce3ec;
   --color-input: #c1cad7;
+  --color-success: #166534;
+  --color-info: #1d4ed8;
+  --color-warning: #92400e;
   --color-destructive: #c92f42;
   --color-ring: #2563eb;
   --font-sans: Inter, system-ui, sans-serif;
