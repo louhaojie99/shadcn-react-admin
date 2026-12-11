@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react"
 
 import reactLogo from "@/assets/icons/react.svg"
-import bg from "@/assets/images/bg.png"
+import bg from "@/assets/images/bg.jpg"
 
 export type AuthCardProps = {
   /** 登录卡片标题。 */
