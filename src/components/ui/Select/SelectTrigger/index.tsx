@@ -3,7 +3,7 @@ import { Select as SelectPrimitive } from "radix-ui"
 import { cn } from "@/utils/cn"
 import { ChevronDownIcon } from "lucide-react"
 
-export type SelectTriggerProps = ComponentProps<typeof SelectPrimitive.Trigger> & {
+export interface SelectTriggerProps extends ComponentProps<typeof SelectPrimitive.Trigger> {
   /** 选择框触发按钮的尺寸。 */
   size?: "sm" | "default"
 }

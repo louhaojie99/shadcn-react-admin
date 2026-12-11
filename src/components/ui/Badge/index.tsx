@@ -24,7 +24,7 @@ export const badgeVariants = cva(
   },
 )
 
-export type BadgeProps = ComponentProps<"span"> & {
+export interface BadgeProps extends ComponentProps<"span"> {
   /** 徽章外观。 */
   variant?: VariantProps<typeof badgeVariants>["variant"]
   /** 使用子元素作为徽章根节点。 */

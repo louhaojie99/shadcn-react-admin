@@ -4,7 +4,7 @@ import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/cn"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
-export type SwitchProps = ComponentProps<typeof SwitchPrimitive.Root> & {
+export interface SwitchProps extends ComponentProps<typeof SwitchPrimitive.Root> {
   /** 开关尺寸。 */
   size?: "sm" | "default"
 }

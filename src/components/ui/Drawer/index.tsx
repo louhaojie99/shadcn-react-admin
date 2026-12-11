@@ -6,7 +6,7 @@ import { cn } from "@/utils/cn"
 import { ResizeHandle } from "./ResizeHandle"
 import { useDrawerResize } from "./hooks/useDrawerResize"
 
-export type DrawerProps = ComponentProps<typeof Dialog.Root> & {
+export interface DrawerProps extends ComponentProps<typeof Dialog.Root> {
   /** 抽屉标题。 */
   title: ReactNode
   /** 抽屉说明。 */

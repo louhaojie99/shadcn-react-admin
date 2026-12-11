@@ -2,7 +2,7 @@ import type { FC, ComponentProps } from "react"
 import { Popover as PopoverPrimitive } from "radix-ui"
 import { cn } from "@/utils/cn"
 
-export type PopoverContentProps = ComponentProps<typeof PopoverPrimitive.Content> & {
+export interface PopoverContentProps extends ComponentProps<typeof PopoverPrimitive.Content> {
   /** 是否显示指向触发元素的箭头。 */
   showArrow?: boolean
 }

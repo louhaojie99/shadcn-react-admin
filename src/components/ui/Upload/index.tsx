@@ -5,7 +5,10 @@ import { cn } from "@/utils/cn"
 import { Button } from "../Button"
 import type { InputProps } from "../Input"
 
-export type UploadProps = Omit<InputProps, "type" | "value" | "defaultValue" | "children"> & {
+export interface UploadProps extends Omit<
+  InputProps,
+  "type" | "value" | "defaultValue" | "children"
+> {
   /** 选择变化时接收当前文件列表。 */
   onFilesChange?: (files: File[]) => void
   /** 上传触发按钮的显示内容。 */

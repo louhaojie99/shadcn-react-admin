@@ -2,7 +2,7 @@ import type { FC, ComponentProps, ReactNode } from "react"
 import { Check } from "lucide-react"
 import { cn } from "@/utils/cn"
 
-export type StepsProps = ComponentProps<"ol"> & {
+export interface StepsProps extends ComponentProps<"ol"> {
   /** 当前步骤的索引，从 0 开始。 */
   current: number
   /** 按顺序展示的步骤。 */

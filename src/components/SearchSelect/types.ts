@@ -14,10 +14,10 @@ export type SearchSelectOption<T extends SearchSelectValue = SearchSelectValue> 
   item?: unknown
 }
 
-export type SelectTriggerProps = Omit<
+export interface SelectTriggerProps extends Omit<
   ComponentProps<"button">,
   "children" | "type" | "value" | "defaultValue" | "onChange"
-> & {
+> {
   /** 未选择时显示的提示文案。 */
   placeholder?: string
   /** 搜索输入框的提示文案。 */

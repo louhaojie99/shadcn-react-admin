@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { Button } from "@/components/ui/Button"
 
-export type ModalFooterProps = ComponentProps<"div"> & {
+export interface ModalFooterProps extends ComponentProps<"div"> {
   /** 是否显示底部的关闭按钮。 */
   showCloseButton?: boolean
 }

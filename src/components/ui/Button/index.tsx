@@ -36,7 +36,7 @@ export const buttonVariants = cva(
   },
 )
 
-export type ButtonProps = ComponentProps<"button"> & {
+export interface ButtonProps extends ComponentProps<"button"> {
   /** 按钮外观。 */
   variant?: VariantProps<typeof buttonVariants>["variant"]
   /** 按钮尺寸。 */

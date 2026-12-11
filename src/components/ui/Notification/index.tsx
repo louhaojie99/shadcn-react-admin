@@ -5,7 +5,7 @@ export type NotificationProps = Omit<ToasterProps, "id">
 
 export type NotificationType = "success" | "info" | "warning" | "error"
 
-export type ShowNotificationOptions = Omit<ExternalToast, "toasterId"> & {
+export interface ShowNotificationOptions extends Omit<ExternalToast, "toasterId"> {
   /** 通知状态，默认显示信息通知。 */
   type?: NotificationType
 }

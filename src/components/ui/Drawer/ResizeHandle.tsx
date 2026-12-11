@@ -1,7 +1,7 @@
 import type { ComponentProps, FC } from "react"
 import { cn } from "@/utils/cn"
 
-export type ResizeHandleProps = Pick<
+export interface ResizeHandleProps extends Pick<
   ComponentProps<"div">,
   | "aria-controls"
   | "aria-valuemin"
@@ -11,7 +11,7 @@ export type ResizeHandleProps = Pick<
   | "onPointerMove"
   | "onLostPointerCapture"
   | "onKeyDown"
-> & {
+> {
   /** 抽屉出现的位置。 */
   side: "left" | "right"
   /** 是否正在拖拽手柄。 */

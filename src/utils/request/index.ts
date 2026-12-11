@@ -1,5 +1,5 @@
 import { RequestError } from "./error"
-import { appendParams, createBody, getErrorMessage, joinBaseUrl, parseResponse } from "./helpers"
+import { appendParams, createBody, getErrorMessage, joinBaseUrl, parseResponse } from "./helper"
 
 import type { RequestClient, RequestConfig, RequestMethod } from "./types"
 

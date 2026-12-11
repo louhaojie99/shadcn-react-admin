@@ -4,7 +4,7 @@ import { SpaceCompact } from "./SpaceCompact"
 
 export { SpaceCompact, type SpaceCompactProps } from "./SpaceCompact"
 
-export type SpaceProps = ComponentProps<"div"> & {
+export interface SpaceProps extends ComponentProps<"div"> {
   /** 子元素排列方向。 */
   direction?: "horizontal" | "vertical"
   /** 子元素间距，单位为像素。 */

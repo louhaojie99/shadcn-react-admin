@@ -5,7 +5,7 @@ import { Button, Input, Popover, PopoverContent, PopoverTrigger, Spin } from "@/
 import { cn } from "@/utils/cn"
 import type { SearchSelectOption, SearchSelectValue, SelectTriggerProps } from "./types"
 
-export type SelectPopupProps<T extends SearchSelectValue> = SelectTriggerProps & {
+export interface SelectPopupProps<T extends SearchSelectValue> extends SelectTriggerProps {
   /** 用于选中值回显的完整选项。 */
   options: ReadonlyArray<SearchSelectOption<T>>
   /** 当前可见分类的选项，默认使用完整选项。 */

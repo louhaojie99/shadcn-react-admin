@@ -2,7 +2,7 @@ import { LoaderCircle } from "lucide-react"
 import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/cn"
 
-export type SpinProps = ComponentProps<"span"> & {
+export interface SpinProps extends ComponentProps<"span"> {
   /** 供读屏软件播报的加载提示。 */
   label?: string
 }

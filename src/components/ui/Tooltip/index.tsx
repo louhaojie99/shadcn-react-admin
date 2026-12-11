@@ -8,10 +8,10 @@ export const TooltipProvider: FC<TooltipProviderProps> = (props) => {
   return <TooltipPrimitive.Provider {...props} />
 }
 
-export type TooltipProps = Omit<
+export interface TooltipProps extends Omit<
   ComponentProps<typeof TooltipPrimitive.Content>,
   "content" | "children"
-> & {
+> {
   /** 触发提示的元素。 */
   children: ReactElement
   /** 气泡展示内容。 */

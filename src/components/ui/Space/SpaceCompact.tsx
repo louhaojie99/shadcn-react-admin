@@ -1,7 +1,7 @@
 import type { ComponentProps, FC } from "react"
 import { cn } from "@/utils/cn"
 
-export type SpaceCompactProps = ComponentProps<"div"> & {
+export interface SpaceCompactProps extends ComponentProps<"div"> {
   /** 控件排列方向。 */
   direction?: "horizontal" | "vertical"
   /** 是否占满父容器宽度。 */

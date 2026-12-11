@@ -2,7 +2,7 @@ import type { FC, ComponentProps } from "react"
 import { cn } from "@/utils/cn"
 import { X } from "lucide-react"
 
-export type TagProps = ComponentProps<"span"> & {
+export interface TagProps extends ComponentProps<"span"> {
   /** 点击关闭按钮时调用。 */
   onClose?: () => void
   /** 关闭按钮的无障碍名称。 */

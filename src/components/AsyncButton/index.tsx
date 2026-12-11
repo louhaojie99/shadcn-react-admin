@@ -2,7 +2,7 @@ import type { FC, MouseEvent } from "react"
 import { useState } from "react"
 import { Button, type ButtonProps } from "@/components/ui/Button"
 
-export type AsyncButtonProps = Omit<ButtonProps, "onClick"> & {
+export interface AsyncButtonProps extends Omit<ButtonProps, "onClick"> {
   /** 点击时调用，返回 Promise 时自动显示加载状态。 */
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void | PromiseLike<unknown>
 }

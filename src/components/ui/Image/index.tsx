@@ -5,7 +5,7 @@ import { ModalTrigger } from "../Modal/ModalTrigger"
 import { ModalTitle } from "../Modal/ModalTitle"
 import { cn } from "@/utils/cn"
 
-export type ImageProps = Omit<ComponentProps<"img">, "alt"> & {
+export interface ImageProps extends Omit<ComponentProps<"img">, "alt"> {
   /** 图片的替代文本。 */
   alt: string
   /** 是否允许点击预览图片。 */

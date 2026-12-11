@@ -2,7 +2,7 @@ import type { FC, ComponentProps } from "react"
 import { Slot } from "radix-ui"
 import { cn } from "@/utils/cn"
 
-export type SkeletonProps = ComponentProps<"div"> & {
+export interface SkeletonProps extends ComponentProps<"div"> {
   /** 使用子元素作为骨架屏的根节点。 */
   asChild?: boolean
 }

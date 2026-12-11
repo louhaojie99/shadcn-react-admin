@@ -2,7 +2,7 @@ import { RadioGroup } from "radix-ui"
 import type { FC, ComponentProps, ReactNode } from "react"
 import { cn } from "@/utils/cn"
 
-export type SegmentedProps = Omit<ComponentProps<typeof RadioGroup.Root>, "children"> & {
+export interface SegmentedProps extends Omit<ComponentProps<typeof RadioGroup.Root>, "children"> {
   /** 分段选项列表。 */
   options: ReadonlyArray<{
     /** 选项的唯一值。 */

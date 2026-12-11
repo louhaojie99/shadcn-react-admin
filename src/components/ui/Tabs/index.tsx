@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 import type { FC, ComponentProps, ReactNode } from "react"
 import { cn } from "@/utils/cn"
 
-export type TabsProps = Omit<ComponentProps<typeof Primitive.Root>, "children"> & {
+export interface TabsProps extends Omit<ComponentProps<typeof Primitive.Root>, "children"> {
   /** 标签页列表。 */
   items: ReadonlyArray<{
     /** 标签页的唯一值。 */

@@ -5,7 +5,7 @@ import { ModalOverlay } from "@/components/ui/Modal/ModalOverlay"
 import { cn } from "@/utils/cn"
 import { XIcon } from "lucide-react"
 
-export type ModalContentProps = ComponentProps<typeof DialogPrimitive.Content> & {
+export interface ModalContentProps extends ComponentProps<typeof DialogPrimitive.Content> {
   /** 是否显示右上角的关闭按钮。 */
   showCloseButton?: boolean
   /** 遮罩层的样式类名。 */
