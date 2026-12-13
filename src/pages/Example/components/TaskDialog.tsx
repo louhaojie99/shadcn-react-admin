@@ -47,10 +47,10 @@ export const TaskDialog: FC<TaskDialogProps> = (props) => {
   const handleSave = async (values: ExampleTaskUpdateData) => {
     try {
       await updateExampleTask(task.id, { ...values, name: values.name.trim() })
-      showMessage("任务已保存")
+      showMessage("任务已保存", { type: "success" })
       onSuccess()
     } catch (error) {
-      showMessage(getTaskMutationError(error, "保存失败，请重试。"))
+      showMessage(getTaskMutationError(error, "保存失败，请重试。"), { type: "error" })
     }
   }
 

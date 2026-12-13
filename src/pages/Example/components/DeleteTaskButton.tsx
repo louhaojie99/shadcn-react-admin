@@ -20,12 +20,12 @@ export const DeleteTaskButton: FC<DeleteTaskButtonProps> = (props) => {
     try {
       await deleteExampleTask(taskId)
     } catch (error) {
-      showMessage(getTaskMutationError(error, "删除失败，请重试。"))
+      showMessage(getTaskMutationError(error, "删除失败，请重试。"), { type: "error" })
       return false
     }
 
     deleted.current = true
-    showMessage("任务已删除")
+    showMessage("任务已删除", { type: "success" })
     onSuccess()
   }
 

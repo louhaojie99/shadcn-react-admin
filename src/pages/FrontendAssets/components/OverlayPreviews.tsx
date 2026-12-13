@@ -98,7 +98,7 @@ export const OverlayPreviews = () => {
           title="确认移除这个组件吗？"
           onConfirm={async () => {
             await sleep(600)
-            showMessage("操作已确认")
+            showMessage("操作已确认", { type: "success" })
           }}
         >
           <Button variant="outline">操作确认</Button>
@@ -154,11 +154,26 @@ export const OverlayPreviews = () => {
         description="展示短时、轻量的操作反馈。"
         path="src/components/ui/Message"
       >
-        <div>
-          <Button variant="outline" onClick={() => showMessage("操作已完成")}>
-            显示消息
+        <Space wrap>
+          <Button variant="outline" onClick={() => showMessage("操作已完成", { type: "success" })}>
+            成功
           </Button>
-        </div>
+          <Button variant="outline" onClick={() => showMessage("有新的组件可用")}>
+            信息
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => showMessage("部分配置尚未保存", { type: "warning" })}
+          >
+            警告
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => showMessage("操作失败，请稍后重试。", { type: "error" })}
+          >
+            错误
+          </Button>
+        </Space>
       </PreviewCard>
 
       <PreviewCard
