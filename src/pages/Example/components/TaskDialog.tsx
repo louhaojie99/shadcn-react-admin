@@ -76,69 +76,72 @@ export const TaskDialog: FC<TaskDialogProps> = (props) => {
           <ModalDescription>{task.id}</ModalDescription>
         </ModalHeader>
 
-        <Form {...form}>
-          <form noValidate className="grid gap-4" onSubmit={form.handleSubmit(handleSave)}>
-            <FormField
-              control={form.control}
-              name="name"
-              rules={{
-                validate: (value) => Boolean(value.trim()) || "请输入任务名称",
-                maxLength: { value: 80, message: "任务名称最多 80 个字符" },
-              }}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-normal text-muted-foreground">任务名称</FormLabel>
+        <Form
+          form={form}
+          noValidate
+          className="grid gap-4"
+          onSubmit={form.handleSubmit(handleSave)}
+        >
+          <FormField
+            control={form.control}
+            name="name"
+            rules={{
+              validate: (value) => Boolean(value.trim()) || "请输入任务名称",
+              maxLength: { value: 80, message: "任务名称最多 80 个字符" },
+            }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-normal text-muted-foreground">任务名称</FormLabel>
+                <FormControl>
+                  <Input {...field} disabled={pending} />
+                </FormControl>
+                <FormMessage role="alert" />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="status"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-normal text-muted-foreground">任务状态</FormLabel>
+                <Select
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  disabled={pending}
+                >
                   <FormControl>
-                    <Input {...field} disabled={pending} />
+                    <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
                   </FormControl>
-                  <FormMessage role="alert" />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="status"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-normal text-muted-foreground">任务状态</FormLabel>
-                  <Select
-                    name={field.name}
-                    value={field.value}
-                    onValueChange={field.onChange}
-                    disabled={pending}
-                  >
-                    <FormControl>
-                      <SelectTrigger ref={field.ref} onBlur={field.onBlur} className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent position="popper" align="start">
-                      {Object.entries(taskStatusLabels).map(([value, label]) => (
-                        <SelectItem key={value} value={value}>
-                          {label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <ModalFooter>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={pending}
-                onClick={onClose}
-                className="font-normal"
-              >
-                取消
-              </Button>
-              <Button type="submit" loading={pending}>
-                保存
-              </Button>
-            </ModalFooter>
-          </form>
+                  <SelectContent position="popper" align="start">
+                    {Object.entries(taskStatusLabels).map(([value, label]) => (
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <ModalFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={pending}
+              onClick={onClose}
+              className="font-normal"
+            >
+              取消
+            </Button>
+            <Button type="submit" loading={pending}>
+              保存
+            </Button>
+          </ModalFooter>
         </Form>
       </ModalContent>
     </Modal>

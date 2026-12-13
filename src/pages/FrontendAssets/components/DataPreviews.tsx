@@ -50,49 +50,48 @@ export const DataPreviews = () => {
         description="手机号校验提供字段级错误提示。"
         path="src/components/ui/Form"
       >
-        <Form {...form}>
-          <form
-            className="grid w-full gap-4"
-            noValidate
-            onSubmit={form.handleSubmit(({ phone }) => setSubmittedPhone(phone))}
-          >
-            <FormField
-              control={form.control}
-              name="phone"
-              rules={{
-                required: "请输入手机号",
-                pattern: {
-                  value: /^1[3-9]\d{9}$/,
-                  message: "请输入有效的 11 位中国大陆手机号",
-                },
-              }}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel htmlFor="preview-phone">手机号</FormLabel>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      id="preview-phone"
-                      type="tel"
-                      inputMode="numeric"
-                      autoComplete="tel"
-                      placeholder="请输入手机号"
-                    />
-                  </FormControl>
-                  <FormDescription>请输入 11 位中国大陆手机号，例如 13812345678。</FormDescription>
-                  <FormMessage role="alert" />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" className="w-fit">
-              提交校验
-            </Button>
-            {submittedPhone && !phoneError && (
-              <p role="status" className="text-sm text-secondary-foreground">
-                手机号 {submittedPhone} 校验通过。
-              </p>
+        <Form
+          form={form}
+          className="grid w-full gap-4"
+          noValidate
+          onSubmit={form.handleSubmit(({ phone }) => setSubmittedPhone(phone))}
+        >
+          <FormField
+            control={form.control}
+            name="phone"
+            rules={{
+              required: "请输入手机号",
+              pattern: {
+                value: /^1[3-9]\d{9}$/,
+                message: "请输入有效的 11 位中国大陆手机号",
+              },
+            }}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel htmlFor="preview-phone">手机号</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    id="preview-phone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel"
+                    placeholder="请输入手机号"
+                  />
+                </FormControl>
+                <FormDescription>请输入 11 位中国大陆手机号，例如 13812345678。</FormDescription>
+                <FormMessage role="alert" />
+              </FormItem>
             )}
-          </form>
+          />
+          <Button type="submit" className="w-fit">
+            提交校验
+          </Button>
+          {submittedPhone && !phoneError && (
+            <p role="status" className="text-sm text-secondary-foreground">
+              手机号 {submittedPhone} 校验通过。
+            </p>
+          )}
         </Form>
       </PreviewCard>
 
