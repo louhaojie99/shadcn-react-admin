@@ -5,14 +5,27 @@ import { TaskDetailsDrawer } from "./components/TaskDetailsDrawer"
 import { TaskDialog } from "./components/TaskDialog"
 import { TaskSearchForm } from "./components/TaskSearchForm"
 import { TaskTable } from "./components/TaskTable"
+import { taskPageSizes } from "./helper"
 import { useTaskList } from "./hooks/useTaskList"
 import type { TaskAction } from "./types"
 
-const emptyRows: readonly ExampleTask[] = []
+const emptyRows: ExampleTask[] = []
 
 export const Example = () => {
-  const { params, requestId, result, total, search, reset, changePage, changePageSize, reload } =
-    useTaskList()
+  const {
+    params,
+    requestId,
+    filterRevision,
+    sorting,
+    changeSorting,
+    result,
+    total,
+    search,
+    reset,
+    changePage,
+    changePageSize,
+    reload,
+  } = useTaskList()
   const [action, setAction] = useState<TaskAction>()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const dialogTriggerRef = useRef<HTMLButtonElement>(null)
@@ -46,9 +59,12 @@ export const Example = () => {
       <section aria-label="任务查询结果" className="min-w-0 rounded-lg border bg-background">
         <TaskTable
           requestId={requestId}
+          filterRevision={filterRevision}
           rows={rows}
           loading={loading}
           failed={failed}
+          sorting={sorting}
+          onSortingChange={changeSorting}
           onRetry={reload}
           onDeleted={reload}
           onAction={(nextAction, trigger) => {
@@ -60,6 +76,7 @@ export const Example = () => {
           <Pagination
             page={params.page}
             pageSize={params.pageSize}
+            pageSizes={taskPageSizes}
             total={total}
             disabled={loading || failed}
             onPageChange={changePage}

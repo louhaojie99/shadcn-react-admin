@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
+import { functionalUpdate, type OnChangeFn, type SortingState } from "@tanstack/react-table"
 import { useSetState } from "ahooks"
 import { getExampleTaskList } from "@/services/exampleTask"
 import type { ExampleTaskListParams, ExampleTaskListResponse } from "@/services/types"
-import { defaultTaskFilters, normalizeTaskFilters } from "../helper"
+import { defaultTaskFilters, defaultTaskPageSize, normalizeTaskFilters } from "../helper"
+import { isTaskSortField } from "../taskColumns"
 import type { TaskFilters } from "../types"
 
 type TaskListResult = {
@@ -12,14 +14,26 @@ type TaskListResult = {
 
 interface TaskListRequest {
   id: number
+  filterRevision: number
   params: ExampleTaskListParams
 }
 
-const initialParams: ExampleTaskListParams = { ...defaultTaskFilters, page: 1, pageSize: 10 }
+const initialParams: ExampleTaskListParams = {
+  ...defaultTaskFilters,
+  page: 1,
+  pageSize: defaultTaskPageSize,
+}
+
+const getSorting = ({ sortBy, sortOrder }: ExampleTaskListParams): SortingState =>
+  sortBy && sortOrder ? [{ id: sortBy, desc: sortOrder === "desc" }] : []
 
 /** 统一维护已提交的筛选条件、分页和当前请求结果。 */
 export const useTaskList = () => {
-  const [request, setRequest] = useSetState<TaskListRequest>({ id: 0, params: initialParams })
+  const [request, setRequest] = useSetState<TaskListRequest>({
+    id: 0,
+    filterRevision: 0,
+    params: initialParams,
+  })
   const { params } = request
   const [result, setResult] = useState<TaskListResult>()
 
@@ -60,7 +74,38 @@ export const useTaskList = () => {
     setRequest((current) => ({ id: current.id + 1, params: { ...current.params, ...changes } }))
   }
 
-  const search = (filters: TaskFilters) => loadWith({ ...normalizeTaskFilters(filters), page: 1 })
+  const search = (filters: TaskFilters) => {
+    const nextFilters = normalizeTaskFilters(filters)
+    setRequest((current) => {
+      const previousFilters = new Map(Object.entries(current.params))
+      const changed = Object.entries(nextFilters).some(
+        ([key, value]) => previousFilters.get(key) !== value,
+      )
+
+      return {
+        id: current.id + 1,
+        filterRevision: changed ? current.filterRevision + 1 : current.filterRevision,
+        params: { ...current.params, ...nextFilters, page: 1 },
+      }
+    })
+  }
+  const changeSorting: OnChangeFn<SortingState> = (updater) => {
+    setRequest((current) => {
+      const [sort] = functionalUpdate(updater, getSorting(current.params))
+      const sortBy = sort && isTaskSortField(sort.id) ? sort.id : undefined
+      if (sort && !sortBy) return null
+
+      return {
+        id: current.id + 1,
+        params: {
+          ...current.params,
+          page: 1,
+          sortBy,
+          sortOrder: sort ? (sort.desc ? "desc" : "asc") : undefined,
+        },
+      }
+    })
+  }
 
   // 仅渲染当前参数对应的结果。加载期间保留上次总数以稳定分页布局。
   const current = result?.request === request ? result : undefined
@@ -68,6 +113,9 @@ export const useTaskList = () => {
   return {
     params,
     requestId: request.id,
+    filterRevision: request.filterRevision,
+    sorting: getSorting(params),
+    changeSorting,
     result: current,
     total: result?.total ?? 0,
     search,

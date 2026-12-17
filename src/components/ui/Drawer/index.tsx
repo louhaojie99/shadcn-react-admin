@@ -53,9 +53,13 @@ export const Drawer: FC<DrawerProps> = (props) => {
         <Dialog.Title className="text-lg font-semibold">{title}</Dialog.Title>
         <Dialog.Close
           aria-label="关闭"
-          className="rounded p-1 focus-visible:ring-2 focus-visible:ring-ring"
+          className="group/close rounded p-1 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-colors"
         >
-          <X size={18} aria-hidden />
+          <X
+            size={18}
+            className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/close:rotate-15"
+            aria-hidden
+          />
         </Dialog.Close>
       </div>
       {description && (

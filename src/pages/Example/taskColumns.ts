@@ -1,23 +1,28 @@
-import type { ExampleTask } from "@/services/types"
+import type { ExampleTask, ExampleTaskSortField } from "@/services/types"
 
 type TaskColumn = {
   key: keyof ExampleTask
   label: string
-  widthClassName: string
+  width: number
 }
 
-// 中间字段列共用一份配置，表头、数据单元格、显隐选项和详情都沿用字段顺序。
-export const taskColumns = [
-  { key: "id", label: "任务编号", widthClassName: "min-w-28" },
-  { key: "name", label: "任务名称", widthClassName: "min-w-48" },
-  { key: "project", label: "所属项目", widthClassName: "min-w-28" },
-  { key: "assignee", label: "负责人", widthClassName: "min-w-24" },
-  { key: "status", label: "任务状态", widthClassName: "min-w-28" },
-  { key: "priority", label: "优先级", widthClassName: "min-w-20" },
-  { key: "team", label: "负责团队", widthClassName: "min-w-28" },
-  { key: "source", label: "任务来源", widthClassName: "min-w-28" },
-  { key: "createdDate", label: "创建日期", widthClassName: "min-w-32" },
-  { key: "dueDate", label: "截止日期", widthClassName: "min-w-32" },
-] as const satisfies readonly TaskColumn[]
+export const taskColumns: readonly TaskColumn[] = [
+  { key: "id", label: "任务编号", width: 128 },
+  { key: "name", label: "任务名称", width: 224 },
+  { key: "project", label: "所属项目", width: 112 },
+  { key: "assignee", label: "负责人", width: 96 },
+  { key: "status", label: "任务状态", width: 112 },
+  { key: "priority", label: "优先级", width: 80 },
+  { key: "team", label: "负责团队", width: 112 },
+  { key: "source", label: "任务来源", width: 112 },
+  { key: "createdDate", label: "创建日期", width: 128 },
+  { key: "dueDate", label: "截止日期", width: 128 },
+]
 
-export type TaskColumnKey = (typeof taskColumns)[number]["key"]
+const taskSortFields: readonly ExampleTaskSortField[] = ["id", "name", "createdDate", "dueDate"]
+
+export const isTaskSortField = (field: string): field is ExampleTaskSortField =>
+  taskSortFields.some((key) => key === field)
+
+export const taskColumnMinWidth = 80
+export const taskColumnMaxWidth = 480

@@ -28,6 +28,9 @@ export type ExampleTaskStatus = "pending" | "in-progress" | "completed"
 /** 示例任务优先级。 */
 export type ExampleTaskPriority = "高" | "中" | "低"
 
+/** 示例任务列表允许排序的字段。 */
+export type ExampleTaskSortField = "id" | "name" | "createdDate" | "dueDate"
+
 /** 示例任务列表查询参数。 */
 export interface ExampleTaskListParams {
   /** 任务名称或编号关键词。 */
@@ -50,6 +53,10 @@ export interface ExampleTaskListParams {
   dueDateFrom: string
   /** 最晚截止日期（含当天）。 */
   dueDateTo: string
+  /** 排序字段，省略时保留默认顺序。 */
+  sortBy?: ExampleTaskSortField
+  /** 排序方向。 */
+  sortOrder?: "asc" | "desc"
   /** 从 1 开始的当前页码。 */
   page: number
   /** 每页数据条数。 */

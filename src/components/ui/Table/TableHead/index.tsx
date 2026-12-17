@@ -1,7 +1,8 @@
-import type { FC, ComponentProps } from "react"
+import type { FC } from "react"
 import { cn } from "@/utils/cn"
+import type { TableHeadProps } from "../types"
 
-export type TableHeadProps = ComponentProps<"th">
+export type { TableHeadProps } from "../types"
 
 export const TableHead: FC<TableHeadProps> = (props) => {
   const { className, ...restProps } = props

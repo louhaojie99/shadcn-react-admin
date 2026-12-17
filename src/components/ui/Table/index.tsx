@@ -1,41 +1,107 @@
-import { useContext } from "react"
-import type { FC, ComponentProps } from "react"
+import type { RowData } from "@tanstack/react-table"
 import { cn } from "@/utils/cn"
-import { TableBorderContext } from "./context"
+import { useTableView } from "./hooks/useTableView"
+import { TableDataRows } from "./TableBody/TableDataRows"
+import { TableVirtualRows } from "./TableBody/TableVirtualRows"
+import { TableCaption } from "./TableCaption"
+import { TableFeedback } from "./TableFeedback"
+import { TableFooter } from "./TableFooter"
+import { TableHeaderGroups } from "./TableHeader/TableHeaderGroups"
+import type { TableProps } from "./types"
 
-export interface TableProps extends ComponentProps<"table"> {
-  /** 是否绘制完整边框，未传入时使用全局默认值。 */
-  bordered?: boolean
-  /** 横向滚动容器的原生属性。 */
-  containerProps?: ComponentProps<"div">
-}
+export type { TableProps } from "./types"
 
-export const Table: FC<TableProps> = (props) => {
-  const { className, bordered, containerProps, ...restProps } = props
-  const defaultBordered = useContext(TableBorderContext)
-  const showBorders = bordered ?? defaultBordered
+export const Table = <TData extends RowData>(props: TableProps<TData>) => {
+  const {
+    className,
+    bordered,
+    containerProps,
+    table,
+    caption,
+    footer,
+    children,
+    feedback,
+    virtualize,
+    columnSizing,
+    style,
+    ...restProps
+  } = props
+  const {
+    container,
+    layout,
+    rows,
+    groups,
+    loading,
+    rowCount,
+    statusVisible,
+    feedbackOptions,
+    bordered: showBorders,
+    visibleColumnCount,
+  } = useTableView({ table, bordered, containerProps, feedback, virtualize, columnSizing, footer })
 
   return (
-    <div
-      {...containerProps}
-      data-slot="table-container"
-      className={cn(
-        "relative w-full overflow-x-auto",
-        showBorders && "border-x",
-        containerProps?.className,
-      )}
-    >
-      <table
-        data-slot="table"
+    <>
+      <div
+        {...containerProps}
+        ref={container.ref}
+        data-slot="table-container"
+        style={{ maxHeight: virtualize?.maxHeight, ...containerProps?.style }}
         className={cn(
-          "w-full caption-bottom text-sm",
-          // 边框画在单元格上，随 sticky 单元格一起绘制；相邻格共享一条分隔线。
-          showBorders &&
-            "border-separate border-spacing-0 [&>*>tr>*]:border-b [&>*>tr>*:not(:first-child)]:border-l [&>thead>tr:first-child>*]:border-t [&>tbody:first-child>tr:first-child>*]:border-t",
-          className,
+          "relative w-full overflow-auto",
+          showBorders && "border-x",
+          containerProps?.className,
         )}
-        {...restProps}
-      />
-    </div>
+      >
+        <table
+          data-slot="table"
+          aria-busy={loading || undefined}
+          aria-rowcount={rowCount}
+          style={{ width: layout?.width, ...style }}
+          className={cn(
+            "w-full caption-bottom text-sm",
+            columnSizing && "table-fixed",
+            // 边框画在单元格上，随 sticky 单元格一起绘制；相邻格共享一条分隔线。
+            showBorders &&
+              "border-separate border-spacing-0 [&>*>tr>*]:border-b [&>*>tr>*:not(:first-child)]:border-l [&>thead>tr:first-child>*]:border-t [&>tbody:first-child>tr:first-child>*]:border-t",
+            className,
+          )}
+          {...restProps}
+        >
+          {table ? (
+            <>
+              {caption != null && <TableCaption>{caption}</TableCaption>}
+              {layout && (
+                <colgroup>
+                  {Array.from(layout.layouts.values(), ({ id, width }) => (
+                    <col key={id} style={{ width }} />
+                  ))}
+                </colgroup>
+              )}
+              <TableHeaderGroups
+                groups={groups}
+                layouts={layout?.layouts}
+                stickyHeader={Boolean(virtualize)}
+              />
+              {virtualize ? (
+                <TableVirtualRows
+                  rows={rows}
+                  layouts={layout?.layouts}
+                  options={virtualize}
+                  scrollElement={container.scrollElement}
+                  columnCount={visibleColumnCount}
+                  headerCount={groups.length}
+                />
+              ) : (
+                <TableDataRows rows={rows} layouts={layout?.layouts} />
+              )}
+              {footer != null && <TableFooter>{footer}</TableFooter>}
+            </>
+          ) : (
+            children
+          )}
+        </table>
+      </div>
+      {statusVisible && <TableFeedback {...feedbackOptions} />}
+    </>
   )
 }

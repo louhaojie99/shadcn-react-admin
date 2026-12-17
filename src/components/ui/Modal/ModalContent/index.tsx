@@ -30,9 +30,9 @@ export const ModalContent: FC<ModalContentProps> = (props) => {
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className="group/close absolute top-3 right-3 rounded p-1 opacity-70 ring-offset-background hover:bg-accent hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none motion-safe:transition-[background-color,opacity] data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
           >
-            <XIcon />
+            <XIcon className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover/close:rotate-15" />
             <span className="sr-only">关闭</span>
           </DialogPrimitive.Close>
         )}

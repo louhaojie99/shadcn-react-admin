@@ -3,6 +3,7 @@ import type {
   ExampleTaskListParams,
   ExampleTaskListResponse,
   ExampleTaskPriority,
+  ExampleTaskSortField,
   ExampleTaskStatus,
   ExampleTaskUpdateData,
 } from "@/services/types"
@@ -19,9 +20,11 @@ const statuses: ExampleTaskStatus[] = ["in-progress", "pending", "completed"]
 const priorities: readonly ExampleTaskPriority[] = ["高", "中", "低"]
 const teams = ["运营组", "履约组", "内容组", "数据组"]
 const sources = ["例行巡检", "业务提报", "数据监控"]
+const sortableFields: readonly ExampleTaskSortField[] = ["id", "name", "createdDate", "dueDate"]
+const taskCollator = new Intl.Collator("zh-CN", { numeric: true })
 
 // 模拟服务端记录，页面切换后保留编辑结果，刷新浏览器后重新生成。
-let tasks: ExampleTask[] = Array.from({ length: 47 }, (_, index) => {
+let tasks: ExampleTask[] = Array.from({ length: 5000 }, (_, index) => {
   const project = projects[index % projects.length]
   const group = Math.floor(index / projects.length)
 
@@ -57,6 +60,8 @@ const getTaskList = (params: ExampleTaskListParams): ExampleTaskListResponse => 
     createdDate,
     dueDateFrom,
     dueDateTo,
+    sortBy,
+    sortOrder,
     page,
     pageSize,
   } = params
@@ -75,6 +80,12 @@ const getTaskList = (params: ExampleTaskListParams): ExampleTaskListResponse => 
       (!dueDateTo || task.dueDate <= dueDateTo)
     )
   })
+  if (sortBy && sortOrder) {
+    const direction = sortOrder === "desc" ? -1 : 1
+    matching.sort((first, second) => {
+      return taskCollator.compare(first[sortBy], second[sortBy]) * direction
+    })
+  }
   const start = (page - 1) * pageSize
 
   return { list: matching.slice(start, start + pageSize), total: matching.length }
@@ -118,6 +129,8 @@ export const mockExampleTaskRequest: typeof fetch = async (input, init) => {
   if (request.method === "GET" && !id) {
     const status = searchParams.get("status")
     const priority = priorities.find((value) => value === searchParams.get("priority"))
+    const sortBy = sortableFields.find((field) => field === searchParams.get("sortBy"))
+    const sortOrder = searchParams.get("sortOrder")
     return Response.json(
       getTaskList({
         keyword: searchParams.get("keyword") ?? "",
@@ -130,6 +143,8 @@ export const mockExampleTaskRequest: typeof fetch = async (input, init) => {
         createdDate: searchParams.get("createdDate") ?? "",
         dueDateFrom: searchParams.get("dueDateFrom") ?? "",
         dueDateTo: searchParams.get("dueDateTo") ?? "",
+        sortBy,
+        sortOrder: sortOrder === "asc" || sortOrder === "desc" ? sortOrder : undefined,
         page: readPageNumber(searchParams.get("page"), 1),
         pageSize: readPageNumber(searchParams.get("pageSize"), 10),
       }),
